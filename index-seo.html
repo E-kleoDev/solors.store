@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+
+    <link rel="icon" type="image/png" href="favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SOLORS STORE — Игры от Solors</title>
+    <meta name="description" content="SOLORS STORE — каталог игр от Solors. Смотри описания, скриншоты и версии игр, а также скачивай доступные сборки.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Solors">
+    <link rel="canonical" href="https://e-kleodev.github.io/solors.store/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="SOLORS STORE">
+    <meta property="og:title" content="SOLORS STORE — Игры от Solors">
+    <meta property="og:description" content="Каталог игр от Solors: описания, скриншоты и доступные версии для скачивания.">
+    <meta property="og:url" content="https://e-kleodev.github.io/solors.store/">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="SOLORS STORE — Игры от Solors">
+    <meta name="twitter:description" content="Каталог игр от Solors: описания, скриншоты и доступные версии для скачивания.">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "SOLORS STORE",
+      "alternateName": "Solors Store — Игры от Solors",
+      "url": "https://e-kleodev.github.io/solors.store/",
+      "description": "Каталог игр от Solors с описаниями, скриншотами и доступными версиями для скачивания.",
+      "inLanguage": "ru"
+    }
+    </script>
+
+    <style>
+
+        /* =========================================================
+           ШРИФТЫ ТЕМ
+           ========================================================= */
+
+        /*
+
+           @font-face {
+               font-family: "Minecraft";
+               src: url("themes/minecraft/font.woff2");
+           }
+
+           @font-face {
+               font-family: "Deltarune";
+               src: url("themes/deltarune/font.woff2");
+           }
+        */
+
+
+        /* =========================================================
+           ЕДИНАЯ СИСТЕМА ОФОРМЛЕНИЯ ТЕМ
+           ========================================================= */
+
+        :root {
+            --theme-accent: #ff0055;
+            --theme-border: #ffffff;
+            --theme-card-bg: #000000;
+            --theme-main-bg: rgba(17, 17, 17, 0.96);
+            --theme-text: #ffffff;
+            --theme-muted: #888888;
+            --theme-button-bg: #ffffff;
+            --theme-button-text: #000000;
+        }
+
+        body.theme-default {
+            --theme-accent: #ff0055;
+            --theme-border: #ffffff;
+            --theme-card-bg: #000000;
+            --theme-main-bg: rgba(17, 17, 17, 0.96);
+            --theme-text: #ffffff;
+            --theme-muted: #888888;
+            --theme-button-bg: #ffffff;
+            --theme-button-text: #000000;
+        }
+
+        body.theme-none {
+            --theme-accent: #0000ee;
+            --theme-border: transparent;
+            --theme-card-bg: transparent;
+            --theme-main-bg: transparent;
+            --theme-text: #000000;
+            --theme-muted: #000000;
+            --theme-button-bg: transparent;
+            --theme-button-text: #0000ee;
+        }
+
+        body.theme-minecraft {
+            --theme-accent: #66cc44;
+            --theme-border: #555555;
+            --theme-card-bg: rgba(20, 20, 20, 0.95);
+            --theme-main-bg: rgba(20, 20, 20, 0.94);
+            --theme-text: #ffffff;
+            --theme-muted: #aaaaaa;
+            --theme-button-bg: #55aa33;
+            --theme-button-text: #ffffff;
+        }
+
+        body.theme-deltarune {
+            --theme-accent: #ffffff;
+            --theme-border: #ffffff;
+            --theme-card-bg: #050514;
+            --theme-main-bg: rgba(5, 5, 20, 0.96);
+            --theme-text: #ffffff;
+            --theme-muted: #8888aa;
+            --theme-button-bg: #ffffff;
+            --theme-button-text: #000000;
+        }
+
+        body.theme-classic {
+            --theme-accent: #0000ee;
+            --theme-border: #333333;
+            --theme-card-bg: #fffdf5;
+            --theme-main-bg: rgba(255, 250, 235, 0.96);
+            --theme-text: #1a1a1a;
+            --theme-muted: #666666;
+            --theme-button-bg: #333333;
+            --theme-button-text: #ffffff;
+        }
+
+        /* =========================================================
+           ОБЩИЕ СТИЛИ
+           ========================================================= */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-image: url("background.jpeg");
+            background-color: #000000;
+
+            background-position: center center;
+            background-repeat: repeat;
+            background-size: min(800px, 100%);
+            background-attachment: fixed;
+
+            color: #ffffff;
+
+            font-family: "Courier New", Courier, monospace;
+            line-height: 1.6;
+
+            padding: 20px;
+
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+
+            min-height: 100vh;
+
+            transition:
+                background-color 0.3s ease,
+                color 0.3s ease;
+        }
+
+
+        /* =========================================================
+           ОСНОВНОЙ КОНТЕЙНЕР
+           ========================================================= */
+
+        .main-container {
+            background-color: var(--theme-main-bg);
+
+            width: 100%;
+            max-width: 800px;
+
+            border: 3px double var(--theme-border);
+
+            padding: 30px;
+
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+
+            word-wrap: break-word;
+        }
+
+
+        /* =========================================================
+           HEADER
+           ========================================================= */
+
+        header {
+            text-align: center;
+
+            border-bottom: 2px dashed #ffffff;
+
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 10px;
+        }
+
+        .store-logo {
+            width: var(--store-logo-width, auto);
+            height: var(--store-logo-height, auto);
+            max-width: 100%;
+
+            display: block;
+
+            margin: 0 auto;
+            object-fit: contain;
+        }
+
+        /* =========================================================
+           РАЗМЕР ЛОГОТИПОВ SOLORS STORE
+           Меняй width/height здесь, чтобы отдельно настроить
+           solorsstore_default.png, solorsstore_minecraft.png,
+           solorsstore_deltarune.png и solorsstore_classic.png.
+           auto = сохранить пропорции.
+           ========================================================= */
+
+        body.theme-default {
+            --store-logo-width: 650px;
+            --store-logo-height: auto;
+        }
+
+        body.theme-minecraft {
+            --store-logo-width: 5500px;
+            --store-logo-height: auto;
+        }
+
+        body.theme-deltarune {
+            --store-logo-width: 650px;
+            --store-logo-height: auto;
+        }
+
+        body.theme-classic {
+            --store-logo-width: 400px;
+            --store-logo-height: auto;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+
+            text-transform: uppercase;
+
+            color: #888888;
+        }
+
+
+        /* =========================================================
+           ИГРЫ
+           ========================================================= */
+
+        .games-list {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 30px;
+
+            width: 100%;
+        }
+
+        .game-card {
+            border: 1px solid #ffffff;
+
+            padding: 25px;
+
+            background: #000000;
+
+            width: 100%;
+            height: auto;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: flex-start;
+        }
+
+        .game-header {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            border-bottom: 1px dashed #333333;
+
+            width: 100%;
+
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .game-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1.35;
+        }
+
+        .game-name {
+            display: block;
+        }
+
+        /* РЕКОМЕНДАЦИИ — всегда над названием */
+        .recommendation-label {
+             color: #ff0000;
+             font-weight: bold;
+             margin: 0 0 2px 0;
+             white-space: nowrap;
+             line-height: 1.2;
+        }
+
+        body.theme-none .recommendation-label {
+             color: #0000ee;
+             font-weight: bold;
+             margin: 0 0 2px 0;
+        }
+
+        .game-date {
+            font-size: 0.85rem;
+
+            font-weight: normal;
+
+            color: #777777;
+
+            white-space: nowrap;
+        }
+
+        .versions-header {
+            width: 100%;
+
+            cursor: pointer;
+
+            user-select: none;
+        }
+
+        .versions-header:hover .game-title {
+            color: #ff0055;
+        }
+
+        .version-arrow {
+            margin-left: auto;
+
+            color: #888888;
+
+            font-size: 0.9rem;
+        }
+
+        .game-icon {
+            width: 32px;
+            height: 32px;
+
+            object-fit: contain;
+
+            display: inline-block;
+
+            filter: grayscale(100%);
+
+            flex-shrink: 0;
+        }
+
+        .game-header[data-has-icon="false"] .game-icon {
+            display: none !important;
+        }
+
+
+        /* =========================================================
+           ОПИСАНИЕ
+           ========================================================= */
+
+        .desc-container {
+            font-size: 0.95rem;
+
+            color: #cccccc;
+
+            margin-bottom: 15px;
+
+            width: 100%;
+
+            position: relative;
+        }
+
+        .game-desc {
+            display: -webkit-box;
+
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+
+            overflow: hidden;
+
+            white-space: normal;
+        }
+
+        .game-desc.expanded {
+            display: block;
+
+            overflow: visible;
+        }
+
+        .more-btn {
+            display: inline-block;
+
+            background: none;
+
+            border: none;
+
+            color: #ff0055;
+
+            font-family: inherit;
+
+            font-size: 1rem;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            padding: 2px 5px;
+
+            margin-top: 5px;
+        }
+
+        .more-btn:hover {
+            background-color: #ffffff;
+
+            color: #000000;
+        }
+
+
+        /* =========================================================
+           ВЕРСИИ
+           ========================================================= */
+
+        .versions-container {
+            width: 100%;
+
+            margin-bottom: 20px;
+        }
+
+        .versions-list {
+            display: none;
+
+            flex-direction: column;
+
+            gap: 8px;
+
+            margin-top: 10px;
+
+            padding-top: 10px;
+
+            border-top: 1px dashed #333333;
+        }
+
+        .versions-container.expanded .versions-list {
+            display: flex;
+        }
+
+        .version-item {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 10px;
+
+            border: 1px solid #333333;
+
+            background: #050505;
+        }
+
+        .version-name {
+            color: #cccccc;
+        }
+
+        .version-download {
+            color: #ffffff;
+
+            text-decoration: none;
+
+            border: 1px solid #ffffff;
+
+            padding: 5px 10px;
+
+            font-size: 0.8rem;
+
+            white-space: nowrap;
+        }
+
+        .version-download:hover {
+            background: #ffffff;
+
+            color: #000000;
+        }
+
+        .latest-version {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #cccccc;
+        }
+
+        .latest-label {
+            color: #666666;
+
+            font-size: 0.8rem;
+        }
+
+        .versions-container.has-multiple .latest-version {
+            cursor: pointer;
+        }
+
+        .versions-container.has-multiple .latest-version:hover {
+            color: #ff0055;
+        }
+
+
+        /* =========================================================
+           СКРИНШОТЫ
+           ========================================================= */
+
+        .screenshots-holder {
+            width: 100%;
+
+            margin-bottom: 20px;
+
+            padding-top: 10px;
+
+            position: relative;
+        }
+
+        .screenshots-holder[data-has-screen="false"] {
+            display: none !important;
+        }
+
+        .screen-title {
+            font-size: 0.8rem;
+
+            text-transform: uppercase;
+
+            color: #666666;
+
+            margin-bottom: 8px;
+        }
+
+        .slider-wrapper {
+            position: relative;
+
+            width: 100%;
+
+            display: flex;
+
+            align-items: center;
+        }
+
+        .screenshots-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(150px, 1fr));
+
+            gap: 10px;
+
+            width: 100%;
+        }
+
+        .screenshots-grid img {
+            width: 100%;
+            height: auto;
+
+            border: 1px solid #333333;
+
+            filter: grayscale(100%);
+
+            transition:
+                filter 0.2s ease,
+                border-color 0.2s ease;
+
+            display: block;
+        }
+
+        .screenshots-grid img:hover {
+            filter: grayscale(0%);
+
+            border-color: #ffffff;
+        }
+
+        .slider-active .screenshots-grid {
+            display: block;
+
+            overflow: hidden;
+
+            text-align: center;
+
+            background: #111;
+
+            border: 1px solid #333333;
+        }
+
+        .slider-active .screenshots-grid img {
+            display: none;
+
+            max-height: 400px;
+
+            width: auto;
+
+            max-width: 100%;
+
+            margin: 0 auto;
+        }
+
+        .slider-active .screenshots-grid img.active {
+            display: block;
+        }
+
+        .slider-btn {
+            display: none;
+
+            position: absolute;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            background: #000000;
+
+            color: #ffffff;
+
+            border: 1px solid #ffffff;
+
+            font-family: inherit;
+
+            padding: 10px 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            z-index: 10;
+
+            user-select: none;
+        }
+
+        .slider-btn:hover {
+            background: #ffffff;
+
+            color: #000000;
+        }
+
+        .slider-active .slider-btn {
+            display: block;
+        }
+
+        .prev-btn {
+            left: -15px;
+        }
+
+        .next-btn {
+            right: -15px;
+        }
+
+        .slider-counter {
+            display: none;
+
+            text-align: center;
+
+            font-size: 0.8rem;
+
+            color: #888888;
+
+            margin-top: 5px;
+        }
+
+        .slider-active .slider-counter {
+            display: block;
+        }
+
+
+        /* =========================================================
+           КНОПКИ
+           ========================================================= */
+
+        .download-btn {
+            display: inline-block;
+
+            background-color: #ffffff;
+
+            color: #000000;
+
+            padding: 12px 24px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            font-size: 0.9rem;
+
+            border: 2px solid #ffffff;
+
+            transition: all 0.2s ease;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            margin-top: auto;
+        }
+
+        .download-btn:hover {
+            background-color: #000000;
+
+            color: #ffffff;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================================================
+           FOOTER
+           ========================================================= */
+
+        footer {
+            margin-top: 40px;
+
+            border-top: 1px solid #333333;
+
+            padding-top: 20px;
+
+            text-align: center;
+
+            font-size: 0.8rem;
+
+            color: #666666;
+        }
+
+
+        /* =========================================================
+           MOBILE
+           ========================================================= */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .main-container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .game-card {
+                padding: 15px;
+            }
+
+            .prev-btn {
+                left: 0;
+            }
+
+            .next-btn {
+                right: 0;
+            }
+
+            .game-date {
+                white-space: normal;
+            }
+
+            .version-item {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+        }
+
+
+        /* =========================================================
+           NONE
+           Только текст и гиперссылки
+           ========================================================= */
+
+        body.theme-none {
+            background: #ffffff;
+
+            color: #000000;
+
+            font-family: "Times New Roman", Times, serif;
+
+            line-height: normal;
+
+            padding: 8px;
+
+            display: block;
+
+            min-height: 100vh;
+        }
+
+        body.theme-none .main-container {
+            background: transparent;
+
+            width: auto;
+
+            max-width: none;
+
+            border: none;
+
+            padding: 0;
+
+            box-shadow: none;
+        }
+
+        body.theme-none header {
+            text-align: left;
+
+            border: none;
+
+            padding: 0;
+
+            margin: 0 0 20px 0;
+        }
+
+        body.theme-none header h1 {
+            font-size: 2em;
+
+            letter-spacing: normal;
+
+            margin-bottom: 10px;
+        }
+
+        body.theme-none .store-logo {
+            display: none;
+        }
+
+        body.theme-none header h1::after {
+            content: "SOLORS STORE";
+        }
+
+        body.theme-none .subtitle {
+            font-size: 1rem;
+
+            text-transform: none;
+
+            color: #000000;
+        }
+
+        body.theme-none .games-list {
+            display: block;
+        }
+
+        body.theme-none .game-card {
+            border: none;
+
+            padding: 0;
+
+            margin-bottom: 30px;
+
+            background: transparent;
+
+            width: auto;
+
+            display: block;
+        }
+
+        body.theme-none .game-header {
+            display: block;
+
+            border: none;
+
+            padding: 0;
+
+            margin: 0 0 10px 0;
+        }
+
+        body.theme-none .game-icon {
+            display: none !important;
+        }
+
+        body.theme-none .game-title {
+            font-size: 1.5rem;
+
+            font-weight: bold;
+        }
+
+        body.theme-none .game-date {
+            color: #000000;
+
+            white-space: normal;
+        }
+
+        body.theme-none .desc-container {
+            font-size: 1rem;
+
+            color: #000000;
+
+            margin-bottom: 10px;
+        }
+
+        body.theme-none .game-desc {
+            display: block;
+
+            color: #000000;
+        }
+
+        body.theme-none .more-btn {
+            color: #0000ee;
+
+            font-family: "Times New Roman", Times, serif;
+
+            font-size: 1rem;
+
+            font-weight: normal;
+
+            padding: 0;
+
+            margin: 5px 0 0 0;
+        }
+
+        body.theme-none .more-btn:hover {
+            background: transparent;
+
+            color: #551a8b;
+        }
+
+        body.theme-none .versions-container {
+            margin-bottom: 10px;
+        }
+
+        body.theme-none .latest-version {
+            color: #000000;
+        }
+
+        body.theme-none .latest-label {
+            color: #000000;
+
+            font-size: 1rem;
+        }
+
+        body.theme-none .download-btn {
+            background: transparent;
+
+            color: #0000ee;
+
+            border: none;
+
+            padding: 0;
+
+            margin: 0;
+
+            font-family: "Times New Roman", Times, serif;
+
+            font-size: 1rem;
+
+            font-weight: normal;
+
+            text-transform: none;
+
+            letter-spacing: normal;
+        }
+
+        body.theme-none .download-btn:hover {
+            background: transparent;
+
+            color: #551a8b;
+        }
+
+        body.theme-none .screenshots-holder {
+            display: none !important;
+        }
+
+        body.theme-none footer {
+            border: none;
+
+            color: #000000;
+
+            text-align: left;
+
+            margin-top: 30px;
+
+            padding: 0;
+
+            font-size: 1rem;
+        }
+
+        body.theme-none a {
+            color: #0000ee;
+        }
+
+        body.theme-none a:visited {
+            color: #551a8b;
+        }
+
+
+        /* =========================================================
+           MINECRAFT
+           ========================================================= */
+
+        body.theme-minecraft {
+            background-color: #3c8f29;
+
+            color: #ffffff;
+
+            font-family:
+                "Minecraft",
+                "Courier New",
+                monospace;
+
+            background-position: center;
+            background-repeat: repeat;
+            background-size: cover;
+        }
+
+        body.theme-minecraft .main-container {
+            background-color: rgba(20, 20, 20, 0.94);
+
+            border: 4px solid #555555;
+
+            box-shadow:
+                0 0 0 3px #222222,
+                0 0 30px rgba(0, 0, 0, 0.9);
+        }
+
+        body.theme-minecraft header {
+            border-bottom: 3px solid #555555;
+        }
+
+        body.theme-minecraft .game-card {
+            background: rgba(20, 20, 20, 0.95);
+
+            border: 3px solid #555555;
+
+            box-shadow:
+                inset 0 0 0 2px #222222;
+        }
+
+        body.theme-minecraft .game-header {
+            border-bottom: 2px solid #555555;
+        }
+
+        body.theme-minecraft .game-title {
+            text-shadow: 2px 2px #000000;
+        }
+
+        body.theme-minecraft .download-btn {
+            background: #55aa33;
+
+            color: #ffffff;
+
+            border: 3px solid #222222;
+
+            box-shadow:
+                inset 0 0 0 2px #77cc55;
+        }
+
+        body.theme-minecraft .download-btn:hover {
+            background: #77cc55;
+
+            color: #ffffff;
+        }
+
+        body.theme-minecraft .more-btn {
+            color: #66cc44;
+        }
+
+        body.theme-minecraft .more-btn:hover {
+            background: #66cc44;
+
+            color: #000000;
+        }
+
+        body.theme-minecraft .screenshots-grid img {
+            border-color: #555555;
+        }
+
+
+        /* =========================================================
+           DELTARUNE
+           ========================================================= */
+
+        body.theme-deltarune {
+            background-color: #050514;
+
+            color: #ffffff;
+
+            font-family:
+                "Deltarune",
+                "Courier New",
+                monospace;
+
+            background-position: center;
+            background-repeat: repeat;
+            background-size: cover;
+        }
+
+        body.theme-deltarune .main-container {
+            background-color: rgba(5, 5, 20, 0.96);
+
+            border: 3px solid #ffffff;
+
+            box-shadow:
+                0 0 20px rgba(80, 80, 255, 0.5),
+                0 0 40px rgba(0, 0, 0, 0.9);
+        }
+
+        body.theme-deltarune header {
+            border-bottom: 2px dashed #ffffff;
+        }
+
+        body.theme-deltarune .game-card {
+            background: #050514;
+
+            border: 2px solid #ffffff;
+
+            box-shadow:
+                0 0 10px rgba(80, 80, 255, 0.25);
+        }
+
+        body.theme-deltarune .game-title {
+            text-shadow:
+                2px 2px #000000,
+                0 0 5px #ffffff;
+        }
+
+        body.theme-deltarune .download-btn {
+            background: #ffffff;
+
+            color: #000000;
+
+            border: 2px solid #ffffff;
+        }
+
+        body.theme-deltarune .download-btn:hover {
+            background: #000000;
+
+            color: #ffffff;
+        }
+
+        body.theme-deltarune .more-btn {
+            color: #ffffff;
+        }
+
+        body.theme-deltarune .more-btn:hover {
+            background: #ffffff;
+
+            color: #000000;
+        }
+
+
+        /* =========================================================
+           CLASSIC
+           ========================================================= */
+
+        body.theme-classic {
+            background-color: #f2ead3;
+
+            color: #1a1a1a;
+
+            font-family:
+                "Times New Roman",
+                Times,
+                serif;
+
+            background-position: center;
+            background-repeat: repeat;
+            background-size: cover;
+        }
+
+        body.theme-classic .main-container {
+            background-color: rgba(255, 250, 235, 0.96);
+
+            border: 2px solid #333333;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        body.theme-classic header {
+            border-bottom: 2px solid #333333;
+        }
+
+        body.theme-classic .subtitle {
+            color: #555555;
+        }
+
+        body.theme-classic .game-card {
+            background: #fffdf5;
+
+            border: 1px solid #333333;
+        }
+
+        body.theme-classic .game-header {
+            border-bottom: 1px solid #999999;
+        }
+
+        body.theme-classic .game-title {
+            font-family:
+                "Times New Roman",
+                Times,
+                serif;
+        }
+
+        body.theme-classic .game-date {
+            color: #666666;
+        }
+
+        body.theme-classic .desc-container {
+            color: #222222;
+        }
+
+        body.theme-classic .more-btn {
+            color: #0000ee;
+
+            font-family:
+                "Times New Roman",
+                Times,
+                serif;
+        }
+
+        body.theme-classic .more-btn:hover {
+            background: #000000;
+
+            color: #ffffff;
+        }
+
+        body.theme-classic .download-btn {
+            background: #333333;
+
+            color: #ffffff;
+
+            border: 2px solid #333333;
+
+            font-family:
+                "Times New Roman",
+                Times,
+                serif;
+        }
+
+        body.theme-classic .download-btn:hover {
+            background: #ffffff;
+
+            color: #000000;
+        }
+
+        body.theme-classic footer {
+            color: #555555;
+
+            border-top-color: #999999;
+        }
+
+
+
+        /* =========================================================
+           ОБЩИЕ ЭЛЕМЕНТЫ, ЗАВИСЯЩИЕ ОТ ТЕМЫ
+           ========================================================= */
+
+        body.theme-default .game-title,
+        body.theme-minecraft .game-title,
+        body.theme-deltarune .game-title,
+        body.theme-classic .game-title {
+            color: var(--theme-text);
+        }
+
+        body.theme-default .game-header,
+        body.theme-minecraft .game-header,
+        body.theme-deltarune .game-header,
+        body.theme-classic .game-header {
+            border-bottom-color: var(--theme-border);
+        }
+
+        body.theme-default .game-date,
+        body.theme-minecraft .game-date,
+        body.theme-deltarune .game-date,
+        body.theme-classic .game-date {
+            color: var(--theme-muted);
+        }
+
+        body.theme-default .more-btn,
+        body.theme-minecraft .more-btn,
+        body.theme-deltarune .more-btn,
+        body.theme-classic .more-btn {
+            color: var(--theme-accent);
+        }
+
+        body.theme-default .version-download,
+        body.theme-minecraft .version-download,
+        body.theme-deltarune .version-download,
+        body.theme-classic .version-download {
+            border-color: var(--theme-border);
+            color: var(--theme-text);
+        }
+
+        body.theme-default .download-btn,
+        body.theme-minecraft .download-btn,
+        body.theme-deltarune .download-btn,
+        body.theme-classic .download-btn {
+            background: var(--theme-button-bg);
+            color: var(--theme-button-text);
+        }
+
+        /* У каждой темы свой логотип задаётся в JS-конфигурации. */
+    </style>
+</head>
+
+
+<body>
+
+<div class="main-container">
+
+    <header>
+
+        <h1>
+            <img
+                id="store-logo"
+                src="solorsstore_deltarune.png"
+                alt="SOLORS STORE"
+                class="store-logo"
+            >
+        </h1>
+
+        <p class="subtitle">
+            Игры от Solors.
+        </p>
+
+    </header>
+
+
+    <main>
+
+        <div class="games-list">
+
+
+            <!-- =====================================================
+                 КАК ДОБАВИТЬ НОВУЮ ИГРУ
+                 =====================================================
+
+                 Скопируй целиком любой блок .game-card и вставь его
+                 перед закрывающим </div> списка .games-list.
+
+                 Затем измени:
+                 1. data-recommended="true/false"
+                    true  = игра наверху
+                    false = обычный порядок.
+
+                 2. Название игры внутри .game-title.
+
+                 3. Дату, способ скачивания и размер внутри .game-date.
+
+                 4. Описание внутри .game-desc.
+
+                 5. Версию внутри .latest-version.
+
+                 6. Ссылку на скачивание в href у .download-btn.
+
+                 7. Скриншоты:
+                    добавляй/удаляй <img src="..."> внутри
+                    .screenshots-grid.
+                    0 скриншотов: data-has-screen="false"
+                    1-2 скриншота: обычная сетка
+                    3+ скриншотов: автоматически включится слайдер.
+
+                 8. Иконку:
+                    поменяй src у .game-icon.
+                    Если иконка не нужна, оставь
+                    data-has-icon="false" у .game-header.
+
+                 9. Если нужно несколько версий, можно расширить
+                    .versions-container элементами .version-item.
+                    Для одной версии достаточно .latest-version.
+
+                 Пример:
+                 <div class="game-card" data-recommended="true">
+
+                 ===================================================== -->
+
+            <!-- =====================================================
+                 ИГРА 1
+                 ===================================================== -->
+
+            <div class="game-card" data-recommended="false">
+
+                <div
+                    class="game-header"
+                    data-has-icon="false"
+                    data-has-versions="false"
+                >
+
+                    <img
+                        class="game-icon"
+                        src="game1-icon.png"
+                        alt="icon"
+                    >
+
+                    <div class="game-title">
+                        <span class="recommendation-label" hidden>Рекомендуем!</span>
+                        <span class="game-name">Just A Corridor</span>
+                        <span class="game-date">
+                            (28.07.2024) • 0+ • Прямое скачивание • 16 MB
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="desc-container">
+
+                    <p class="game-desc">
+                        Просто коридор...
+                    </p>
+
+                    <button
+                        class="more-btn"
+                        onclick="toggleDesc(this)"
+                    >
+                        [...]
+                    </button>
+
+                </div>
+
+
+                <div class="versions-container">
+
+                    <div class="latest-version">
+
+                        <span class="latest-label">
+                            Версия:
+                        </span>
+
+                        <span>
+                            v1.0
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="just-a-corridor-v1.0.zip"
+                    class="download-btn"
+                >
+                    Скачать .ZIP
+                </a>
+
+
+                <div
+                    class="screenshots-holder"
+                    data-has-screen="true"
+                >
+
+                    <div class="screen-title">
+                        Скриншоты:
+                    </div>
+
+                    <div class="slider-wrapper">
+
+                        <button class="slider-btn prev-btn">
+                            &lt;
+                        </button>
+
+                        <div class="screenshots-grid">
+
+                            <img
+                                src="justacorridorscreenshot1.png"
+                                alt="Screen 1"
+                            >
+
+                        </div>
+
+                        <button class="slider-btn next-btn">
+                            &gt;
+                        </button>
+
+                    </div>
+
+                    <div class="slider-counter">
+                        Кадр:
+                        <span class="current-idx">1</span>/
+                        <span class="total-idx">1</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+                 ИГРА 2
+                 ===================================================== -->
+
+            <div class="game-card" data-recommended="false">
+
+                <div
+                    class="game-header"
+                    data-has-icon="false"
+                    data-has-versions="false"
+                >
+
+                    <img
+                        class="game-icon"
+                        src="game2-icon.png"
+                        alt="icon"
+                    >
+
+                    <div class="game-title">
+                        <span class="recommendation-label" hidden>Рекомендуем!</span>
+                        <span class="game-name">Король Гномстопии 2</span>
+                        <span class="game-date">
+                            (16.02.2025) • 0+ •  Прямое скачивание • 13 MB
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="desc-container">
+
+                    <p class="game-desc">
+                        Korol Gnomstopii 2 - это увлекательный и сложный
+                        платформер, в котором вы играете за гнома и должны
+                        проходить уровни. Проходить уровни будет непросто,
+                        ведь коварные рыцари расставили ловушки в виде шипов
+                        или лазеров, а их босс не так прост, как кажется на
+                        первый взгляд. В игре есть рейтинговая система и если
+                        вы хотите получить самый высокий ранг, то вам придется
+                        постараться не получить урон ни разу за игру. Скоро
+                        выйдет ремастер.
+                    </p>
+
+                    <button
+                        class="more-btn"
+                        onclick="toggleDesc(this)"
+                    >
+                        [...]
+                    </button>
+
+                </div>
+
+
+                <div class="versions-container">
+
+                    <div class="latest-version">
+
+                        <span class="latest-label">
+                            Версия:
+                        </span>
+
+                        <span>
+                            v1.0
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="screenshots-holder"
+                    data-has-screen="true"
+                >
+
+                    <div class="screen-title">
+                        Скриншоты:
+                    </div>
+
+                    <div class="slider-wrapper">
+
+                        <button class="slider-btn prev-btn">
+                            &lt;
+                        </button>
+
+                        <div class="screenshots-grid">
+
+                            <img
+                                src="korolgnomstopii21.png"
+                                alt="Screen 1"
+                            >
+
+                            <img
+                                src="korolgnomstopii22.png"
+                                alt="Screen 2"
+                            >
+
+                            <img
+                                src="korolgnomstopii23.png"
+                                alt="Screen 3"
+                            >
+
+                        </div>
+
+                        <button class="slider-btn next-btn">
+                            &gt;
+                        </button>
+
+                    </div>
+
+                    <div class="slider-counter">
+                        Кадр:
+                        <span class="current-idx">1</span>/
+                        <span class="total-idx">3</span>
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="korol-gnomstopii-2-v1.0.zip"
+                    class="download-btn"
+                >
+                    Скачать .ZIP
+                </a>
+
+            </div>
+
+
+            <!-- =====================================================
+                 ИГРА 3
+                 ===================================================== -->
+
+            <div class="game-card" data-recommended="false">
+
+                <div
+                    class="game-header"
+                    data-has-icon="false"
+                    data-has-versions="false"
+                >
+
+                    <img
+                        class="game-icon"
+                        src="game3-icon.png"
+                        alt="icon"
+                    >
+
+                    <div class="game-title">
+                        <span class="recommendation-label" hidden>16+</span>
+                        <span class="game-name">Noise Avoider</span>
+                        <span class="game-date">
+                            (19.08.2026) • 16+ • Dropbox • 343 MB
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="desc-container">
+
+                    <p class="game-desc">
+                        Noise Avoider — это тестовая игра, созданная чисто
+                        ради прикола, просто потому что мне так захотелось.
+                        По сути, это двухмерная версия роблокс-обби 2015-х,
+                        со своим чатом, уровнями и всем остальным. В чате
+                        "люди" шутят чернушные шутки и выдают постироничный юмор.
+                    </p>
+
+                    <button
+                        class="more-btn"
+                        onclick="toggleDesc(this)"
+                    >
+                        [...]
+                    </button>
+
+                </div>
+
+
+                <div class="versions-container">
+
+                    <div class="latest-version">
+
+                        <span class="latest-label">
+                            Версия:
+                        </span>
+
+                        <span>
+                            v1.3
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="screenshots-holder"
+                    data-has-screen="true"
+                >
+
+                    <div class="screen-title">
+                        Скриншоты:
+                    </div>
+
+                    <div class="slider-wrapper">
+
+                        <button class="slider-btn prev-btn">
+                            &lt;
+                        </button>
+
+                        <div class="screenshots-grid">
+
+                            <img
+                                src="NAGameplay444.png"
+                                alt="Screen 1"
+                            >
+
+                            <img
+                                src="Noise Avoider Gameplay (2).jpg"
+                                alt="Screen 2"
+                            >
+
+                            <img
+                                src="Noise Avoider Gameplay (3).png"
+                                alt="Screen 3"
+                            >
+
+                            <img
+                                src="Noise Avoider Gameplay (4).png"
+                                alt="Screen 4"
+                            >
+
+                            <img
+                                src="Noise Avoider Gameplay (5).png"
+                                alt="Screen 5"
+                            >
+
+                        </div>
+
+                        <button class="slider-btn next-btn">
+                            &gt;
+                        </button>
+
+                    </div>
+
+                    <div class="slider-counter">
+                        Кадр:
+                        <span class="current-idx">1</span>/
+                        <span class="total-idx">5</span>
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="https://www.dropbox.com/scl/fi/ij6m6mffn79ptopx1ln1g/noise-avoider-ru-ver..zip?rlkey=zs7hi3qed6ysyupmklrtl0581&st=h4c7xdpj&dl=0"
+                    class="download-btn"
+                >
+                    Скачать .ZIP
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            &copy; 2026 SOLORS. Все права защищены.
+        </p>
+
+    </footer>
+
+</div>
+
+
+<script>
+
+
+    function applyRecommendations() {
+        const gamesList = document.querySelector(".games-list");
+
+        if (!gamesList) {
+            return;
+        }
+
+        const cards = Array.from(
+            gamesList.querySelectorAll(".game-card")
+        );
+
+        cards.forEach((card) => {
+            const isRecommended =
+                card.dataset.recommended === "true";
+
+            const label =
+                card.querySelector(".recommendation-label");
+
+            if (label) {
+                label.hidden = !isRecommended;
+            }
+        });
+
+        cards.sort((a, b) => {
+            const aRecommended =
+                a.dataset.recommended === "true" ? 1 : 0;
+
+            const bRecommended =
+                b.dataset.recommended === "true" ? 1 : 0;
+
+            return bRecommended - aRecommended;
+        });
+
+        cards.forEach((card) => {
+            gamesList.appendChild(card);
+        });
+    }
+
+
+    /* =========================================================
+       НАСТРОЙКИ ТЕМ
+       =========================================================
+
+       Доступные темы:
+
+       default
+       none
+       minecraft
+       deltarune
+       classic
+
+       Чтобы поменять тему, измени только:
+
+       const SITE_THEME = "default";
+
+       Например:
+
+       const SITE_THEME = "minecraft";
+
+       КАК ИЗМЕНЯТЬ ТЕМУ:
+       1. Фон:
+          в объекте нужной темы измени:
+          background: "путь/к/фону.png"
+
+          Например для classic:
+          background: "themes/classic/background.png"
+
+       2. Шрифт:
+          в объекте нужной темы измени:
+          font: '"Times New Roman", Times, serif'
+
+          Если используется свой .woff2-шрифт,
+          сначала добавь @font-face в CSS в разделе "ШРИФТЫ ТЕМ",
+          затем укажи его имя в font.
+
+       3. Логотип:
+          в объекте темы измени:
+          logo: "путь/к/логотипу.png"
+
+       4. Цвета, рамки, тени и внешний вид:
+          редактируй CSS-блок body.theme-ИМЯ_ТЕМЫ.
+          Например:
+          body.theme-classic { ... }
+
+       ВАЖНО:
+       Название темы в SITE_THEME должно совпадать
+       с названием объекта в themes и с CSS-классом
+       body.theme-ИМЯ_ТЕМЫ.
+    */
+
+
+    const SITE_THEME = "default";
+
+
+    /* =========================================================
+       КОНФИГУРАЦИЯ ТЕМ
+       ========================================================= */
+
+    const themes = {
+
+        default: {
+
+            background: "background.jpeg",
+
+            logo: "solorsstore_default.png",
+
+            font:
+                '"Courier New", Courier, monospace'
+
+        },
+
+
+        minecraft: {
+
+            background:
+                "themes/minecraft/background.png",
+
+            logo:
+                "solorsstore_minecraft.png",
+
+            font:
+                '"Minecraft", "Courier New", monospace'
+
+        },
+
+
+        deltarune: {
+
+            background:
+                "themes/deltarune/background.png",
+
+            logo:
+                "solorsstore_deltarune.png",
+
+            font:
+                '"Deltarune", "Courier New", monospace'
+
+        },
+
+
+        classic: {
+
+            background:
+                "themes/classic/background.png",
+
+            logo:
+                "solorsstore_classic.png",
+
+            font:
+                '"Times New Roman", Times, serif'
+
+        },
+
+
+        none: {
+
+            background: null,
+
+            logo: null,
+
+            font:
+                '"Times New Roman", Times, serif'
+
+        }
+
+    };
+
+
+    /* =========================================================
+       ПРОВЕРКА ТЕМЫ
+       ========================================================= */
+
+    if (!themes[SITE_THEME]) {
+
+        console.warn(
+            "Такой темы нет: " + SITE_THEME
+        );
+
+    }
+
+
+    /* =========================================================
+       ПРИМЕНЕНИЕ ТЕМЫ
+       ========================================================= */
+
+    const currentTheme =
+        themes[SITE_THEME] || themes.default;
+
+
+    document.body.classList.add(
+        "theme-" + SITE_THEME
+    );
+
+    document.body.dataset.theme = SITE_THEME;
+
+
+    /* =========================================================
+       ФОН
+       ========================================================= */
+
+    if (currentTheme.background) {
+        document.body.style.backgroundImage =
+            `url("${currentTheme.background}")`;
+    } else {
+        document.body.style.backgroundImage = "none";
+    }
+
+
+    /* =========================================================
+       ШРИФТ
+       ========================================================= */
+
+    document.body.style.fontFamily =
+        currentTheme.font;
+
+
+    /* =========================================================
+       ЛОГОТИП
+       ========================================================= */
+
+    const storeLogo =
+        document.getElementById("store-logo");
+
+
+    if (currentTheme.logo && storeLogo) {
+
+        storeLogo.src =
+            currentTheme.logo;
+
+    }
+
+
+    /* =========================================================
+       ОПИСАНИЕ ИГРЫ
+       ========================================================= */
+
+    function toggleDesc(btn) {
+
+        const desc =
+            btn.previousElementSibling;
+
+
+        if (desc.classList.contains("expanded")) {
+
+            desc.classList.remove("expanded");
+
+            btn.textContent =
+                "[...]";
+
+        } else {
+
+            desc.classList.add("expanded");
+
+            btn.textContent =
+                "[свернуть]";
+
+        }
+
+    }
+
+
+    /* =========================================================
+       ВЫПАДАЮЩИЕ ВЕРСИИ
+       ========================================================= */
+
+    function toggleVersions(header) {
+
+        const card =
+            header.closest(".game-card");
+
+
+        const versions =
+            card.querySelector(
+                ".versions-container"
+            );
+
+
+        if (
+            !versions ||
+            header.dataset.hasVersions !== "true"
+        ) {
+
+            return;
+
+        }
+
+
+        versions.classList.toggle(
+            "expanded"
+        );
+
+
+        const arrow =
+            header.querySelector(
+                ".version-arrow"
+            );
+
+
+        if (arrow) {
+
+            if (
+                versions.classList.contains(
+                    "expanded"
+                )
+            ) {
+
+                arrow.textContent =
+                    "▲";
+
+            } else {
+
+                arrow.textContent =
+                    "▼";
+
+            }
+
+        }
+
+    }
+
+
+    /* =========================================================
+       ПРИМЕНЕНИЕ РЕКОМЕНДАЦИЙ
+       ========================================================= */
+
+    applyRecommendations();
+
+
+    /* =========================================================
+       АВТОМАТИЧЕСКОЕ СКРЫТИЕ [...]
+       ========================================================= */
+
+    document
+        .querySelectorAll(".game-card")
+        .forEach(card => {
+
+            const desc =
+                card.querySelector(
+                    ".game-desc"
+                );
+
+
+            const btn =
+                card.querySelector(
+                    ".more-btn"
+                );
+
+
+            if (!desc || !btn) {
+
+                return;
+
+            }
+
+
+            if (
+                desc.scrollHeight <=
+                desc.clientHeight
+            ) {
+
+                btn.style.display =
+                    "none";
+
+            }
+
+        });
+
+
+    /* =========================================================
+       СЛАЙДЕРЫ
+       ========================================================= */
+
+    document
+        .querySelectorAll(".screenshots-holder")
+        .forEach(holder => {
+
+
+            if (
+                holder.getAttribute(
+                    "data-has-screen"
+                ) === "false"
+            ) {
+
+                return;
+
+            }
+
+
+            const images =
+                holder.querySelectorAll(
+                    ".screenshots-grid img"
+                );
+
+
+            /*
+               Если изображений больше двух,
+               включаем режим слайдера.
+            */
+
+            if (images.length > 2) {
+
+                holder.classList.add(
+                    "slider-active"
+                );
+
+
+                let currentIdx = 0;
+
+
+                images[currentIdx]
+                    .classList.add("active");
+
+
+                const currentLabel =
+                    holder.querySelector(
+                        ".current-idx"
+                    );
+
+
+                const totalLabel =
+                    holder.querySelector(
+                        ".total-idx"
+                    );
+
+
+                const prevBtn =
+                    holder.querySelector(
+                        ".prev-btn"
+                    );
+
+
+                const nextBtn =
+                    holder.querySelector(
+                        ".next-btn"
+                    );
+
+
+                totalLabel.textContent =
+                    images.length;
+
+
+                function changeSlide(direction) {
+
+
+                    images[currentIdx]
+                        .classList.remove(
+                            "active"
+                        );
+
+
+                    if (direction === "next") {
+
+                        currentIdx =
+                            (
+                                currentIdx + 1
+                            ) %
+                            images.length;
+
+                    }
+
+
+                    else if (
+                        direction === "prev"
+                    ) {
+
+                        currentIdx =
+                            (
+                                currentIdx -
+                                1 +
+                                images.length
+                            ) %
+                            images.length;
+
+                    }
+
+
+                    images[currentIdx]
+                        .classList.add(
+                            "active"
+                        );
+
+
+                    currentLabel.textContent =
+                        currentIdx + 1;
+
+                }
+
+
+                nextBtn.addEventListener(
+                    "click",
+                    () =>
+                        changeSlide("next")
+                );
+
+
+                prevBtn.addEventListener(
+                    "click",
+                    () =>
+                        changeSlide("prev")
+                );
+
+            }
+
+        });
+
+
+</script>
+
+
+</body>
+</html>
