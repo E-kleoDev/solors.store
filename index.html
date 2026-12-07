@@ -15,9 +15,6 @@
            ========================================================= */
 
         /*
-           Если у тебя есть свои файлы шрифтов, можешь добавить их сюда.
-
-           Например:
 
            @font-face {
                font-family: "Minecraft";
@@ -1329,7 +1326,7 @@
 
                  Затем измени:
                  1. data-recommended="true/false"
-                    true  = игра наверху + "Рекомендуем!"
+                    true  = игра наверху
                     false = обычный порядок.
 
                  2. Название игры внутри .game-title.
@@ -1361,8 +1358,6 @@
                  Пример:
                  <div class="game-card" data-recommended="true">
 
-                 Порядок вручную менять не нужно:
-                 JavaScript сам поставит рекомендованные игры наверх.
                  ===================================================== -->
 
             <!-- =====================================================
@@ -1480,7 +1475,7 @@
                  ИГРА 2
                  ===================================================== -->
 
-            <div class="game-card" data-recommended="true">
+            <div class="game-card" data-recommended="false">
 
                 <div
                     class="game-header"
@@ -1689,7 +1684,7 @@
                         <div class="screenshots-grid">
 
                             <img
-                                src="Noise Avoider Gameplay (1).jpg"
+                                src="NAGameplay444.png"
                                 alt="Screen 1"
                             >
 
@@ -1759,24 +1754,6 @@
 <script>
 
 
-    /* =========================================================
-       СИСТЕМА РЕКОМЕНДАЦИЙ
-       =========================================================
-
-       У каждого .game-card есть атрибут:
-
-       data-recommended="true"  — игра рекомендуется:
-                                  она перемещается наверх,
-                                  появляется "Рекомендуем!"
-
-       data-recommended="false" — игра остаётся на своём месте.
-
-       Пример:
-       <div class="game-card" data-recommended="true">
-
-       Чтобы включить/выключить рекомендацию, меняй только true/false.
-    */
-
     function applyRecommendations() {
         const gamesList = document.querySelector(".games-list");
 
@@ -1800,7 +1777,6 @@
             }
         });
 
-        /* Рекомендуемые игры идут первыми, исходный порядок сохраняется. */
         cards.sort((a, b) => {
             const aRecommended =
                 a.dataset.recommended === "true" ? 1 : 0;
