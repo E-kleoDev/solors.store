@@ -2165,8 +2165,7 @@
             <span>SOLORS STORE — TERMINAL</span>
             <button id="terminal-close" type="button" aria-label="Закрыть">X</button>
         </div>
-        <div id="terminal-output" aria-live="polite">SOLORS STORE [версия 1.0]
-Введите help для списка команд.</div>
+        <div id="terminal-output" aria-live="polite">Solors Store [версия 1.8]</div>
         <form id="terminal-form">
             <span id="terminal-prompt">&gt;</span>
             <input id="terminal-input" type="text" autocomplete="off" spellcheck="false"
@@ -2730,13 +2729,12 @@
         if (lowerCommand === "help") {
             writeTerminal(
                 "Доступные команды:\n" +
-                "help — список команд\n" +
-                "clear — очистить историю\n" +
-                "about — информация о сайте\n" +
-                "theme — показать текущую тему\n" +
-                "themes — список доступных тем\n" +
-                "settheme: ИМЯ — сменить тему\n" +
-                "Например: settheme: minecraft"
+                "help\n" +
+                "clear\n" +
+                "about\n" +
+                "theme\n" +
+                "themes\n" +
+                "settheme: {ТЕМА}"
             );
             return;
         }
@@ -2767,7 +2765,7 @@
                 .toLowerCase();
 
             if (!requestedTheme) {
-                writeTerminal("Ошибка: укажи тему. Пример: settheme: miami");
+                writeTerminal("Ошибка: укажите тему.");
                 return;
             }
 
@@ -2785,7 +2783,7 @@
             return;
         }
 
-        writeTerminal('Неизвестная команда: "' + command + '". Введи help.');
+        writeTerminal('Неизвестная команда: "' + command + '". Введите help.');
     }
 
     terminalForm.addEventListener("submit", event => {
