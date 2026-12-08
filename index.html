@@ -2441,7 +2441,7 @@
         // Но 24 июля — Deltarune:
         // "24.07": "deltarune",
         "20.12-31.12": "christmas",
-        // "31.10": "birthday",
+        "07.09": "birthday",
     };
 
 
@@ -3022,7 +3022,7 @@
             if (konamiPosition === konamiSequence.length) {
                 konamiPosition = 0;
                 openTerminal();
-                writeTerminal("★ KONAMI CODE ACTIVATED! Ты нашёл секретный режим Solors.");
+                writeTerminal("★ KONAMI ACTIVATED!");
             }
         } else {
             konamiPosition = pressed === konamiSequence[0] ? 1 : 0;
@@ -3047,8 +3047,8 @@
                 "Команды Solors Store:\n" +
                 "help | clear | about | theme | themes | settheme: {ТЕМА}\n" +
                 "search: {ИГРА} | games | games recommended\n" +
-                "particles true/false | secret | konami | sudo | hello world | whoami\n" +
-                "diagnostics | network | storage | config | debug | benchmark"
+                "particles true/false | diagnostics | network | \n" +
+                "storage | config | debug | benchmark\"
             );
             return;
         }
@@ -3106,33 +3106,33 @@
         if (lowerCommand === "particles true" || lowerCommand === "particles false") {
             particlesEnabled = lowerCommand.endsWith("true");
             snowLayer.style.display = particlesEnabled ? "block" : "none";
-            writeTerminal("Партиклы (включая снег): " + (particlesEnabled ? "ВКЛЮЧЕНЫ" : "ВЫКЛЮЧЕНЫ"));
+            writeTerminal("Частицы: " + (particlesEnabled ? "ВКЛ" : "ВЫКЛ"));
             return;
         }
         if (lowerCommand === "secret") {
-            writeTerminal("[СЕКРЕТ] Ты заглянул за кулисы Solors Store.\nПодсказка: иногда клавиатура — тоже часть игры...");
+            writeTerminal("Секрет.");
             return;
         }
         if (lowerCommand === "konami") {
-            writeTerminal("Введи на клавиатуре: ↑ ↑ ↓ ↓ ← → ← → B A.\nСекретный режим активируется после полной комбинации.");
+            writeTerminal("↑ ↑ ↓ ↓ ← → ← → B A);
             return;
         }
         if (lowerCommand === "sudo") {
-            writeTerminal("Проверка прав...\nДоступ администратора: ОТКАЗАН.\nЭто витрина игр, а не настоящий системный терминал :) ");
+            writeTerminal("Проверка прав: ОТМЕНЕНО\nДоступ администратора: ОТКАЗАНО");
             return;
         }
         if (lowerCommand === "hello world") {
-            writeTerminal("Hello, World! Добро пожаловать в Solors Store.");
+            writeTerminal("Hello!");
             return;
         }
         if (lowerCommand === "whoami") {
-            writeTerminal("Пользователь: guest\nРоль: посетитель Solors Store\nПривилегии: просмотр каталога и управление эффектами.");
+            writeTerminal("Пользователь: guest");
             return;
         }
         if (lowerCommand === "diagnostics") {
             const missingNames = cards.filter(card => !card.querySelector(".game-name")?.textContent.trim()).length;
             const missingDescriptions = cards.filter(card => !card.querySelector(".game-desc")).length;
-            writeTerminal("Диагностика Solors Store:\nКарточек игр: " + cards.length + "\nКарточек без названия: " + missingNames + "\nКарточек без описания: " + missingDescriptions + "\nТема: " + activeTheme + "\nПартиклы: " + (particlesEnabled ? "вкл" : "выкл") + "\nТерминал: OK");
+            writeTerminal("Диагностика Solors Store:\nКарточек игр: " + cards.length + "\nКарточек без названия: " + missingNames + "\nКарточек без описания: " + missingDescriptions + "\nТема: " + activeTheme + "\nЧастицы: " + (particlesEnabled ? "вкл" : "выкл")");
             return;
         }
         if (lowerCommand === "network") {
@@ -3142,14 +3142,14 @@
         if (lowerCommand === "storage") {
             try {
                 const bytes = new Blob([JSON.stringify(localStorage)]).size;
-                writeTerminal("Локальное хранилище: доступно\nОценка занятого объёма localStorage: " + bytes + " байт\nЭто оценка, а не полный лимит браузера.");
+                writeTerminal("Локальное хранилище: доступно\nОценка занятого объёма localStorage: " + bytes + " байт");
             } catch (error) {
                 writeTerminal("Локальное хранилище недоступно или заблокировано браузером.");
             }
             return;
         }
         if (lowerCommand === "config") {
-            writeTerminal("Конфигурация сайта:\nSITE_THEME: " + SITE_THEME + "\nAUTO_THEME_BY_DATE: " + AUTO_THEME_BY_DATE + "\nАктивная тема: " + activeTheme + "\nДоступные темы: " + availableThemeNames.join(", ") + "\nАвтоматические партиклы: " + (particlesEnabled ? "вкл" : "выкл"));
+            writeTerminal("Конфигурация сайта:\nSITE_THEME: " + SITE_THEME + "\nAUTO_THEME_BY_DATE: " + AUTO_THEME_BY_DATE + "\nАктивная тема: " + activeTheme + "\n + "\nАвтоматические частицы: " + (particlesEnabled ? "вкл" : "выкл"));
             return;
         }
         if (lowerCommand === "debug") {
@@ -3161,11 +3161,11 @@
             let checksum = 0;
             for (let i = 0; i < 500000; i++) checksum += i;
             const elapsed = performance.now() - started;
-            writeTerminal("Мини-тест JavaScript завершён.\n500 000 итераций за " + elapsed.toFixed(2) + " мс.\nКонтрольная сумма: " + checksum + "\nРезультат зависит от устройства и текущей нагрузки.");
+            writeTerminal("JavaScript test is over.\n500 000 iterations for " + elapsed.toFixed(2) + " ms.\nКонтрольная сумма: " + checksum + ");
             return;
         }
 
-        writeTerminal('Неизвестная команда: "' + command + '". Введите help.');
+        writeTerminal('Неизвестная команда: "' + command + '".');
     }
 
     terminalForm.addEventListener("submit", event => {
