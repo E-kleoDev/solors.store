@@ -2429,7 +2429,7 @@
 
     // true — автоматически выбирать тему по дате устройства.
     // false — всегда использовать SITE_THEME при загрузке страницы.
-    const AUTO_THEME_BY_DATE = false;
+    const AUTO_THEME_BY_DATE = true;
 
     // День и месяц дня рождения в формате "ДД.ММ".
     // Например: "24.07". Укажи здесь нужную дату.
@@ -2589,29 +2589,37 @@
 
     // Определяем тему при загрузке. Ручные команды терминала
     // после этого работают как обычно и не перезаписываются автоматически.
-    function getInitialSiteTheme() {
-        const fallbackTheme = themes[SITE_THEME] ? SITE_THEME : "default";
+function getInitialSiteTheme() {
+    const fallbackTheme = themes[SITE_THEME] ? SITE_THEME : "default";
 
-        if (!AUTO_THEME_BY_DATE) {
-            return fallbackTheme;
-        }
-
-        const now = new Date();
-        const currentDay = String(now.getDate()).padStart(2, "0");
-        const currentMonth = String(now.getMonth() + 1).padStart(2, "0");
-        const currentDate = currentDay + "." + currentMonth;
-
-        if (/^\d{2}\.\d{2}$/.test(BIRTHDAY_DATE) && currentDate === BIRTHDAY_DATE) {
-            return "birthday";
-        }
-
-        // Christmas автоматически включается весь декабрь.
-        if (now.getMonth() === 11) {
-            return "christmas";
-        }
-
+    if (!AUTO_THEME_BY_DATE) {
         return fallbackTheme;
     }
+
+    const now = new Date();
+    const currentDay = now.getDate();
+    const currentMonth = now.getMonth() + 1;
+
+    const currentDate = String(currentDay).padStart(2, "0") + "." +
+                        String(currentMonth).padStart(2, "0");
+
+    // День рождения
+    if (currentMonth === 6 && currentDay >= 15 && currentDay <= 27) {
+        return "birthday";
+    }
+
+    // Miami: с 15 по 27 июня
+    if (currentMonth === 6 && currentDay >= 1 && currentDay <= 27) {
+        return "miami";
+    }
+
+    // Christmas: с 20 по 31 декабря
+    if (currentMonth === 12 && currentDay >= 20) {
+        return "christmas";
+    }
+
+    return fallbackTheme;
+}
 
     let activeTheme = getInitialSiteTheme();
     applySiteTheme(activeTheme);
