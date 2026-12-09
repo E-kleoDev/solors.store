@@ -3344,7 +3344,7 @@
                 konamiPosition = 0;
                 konamiActivated = !konamiActivated;
                 openTerminal();
-                writeTerminal(konamiActivated ? "KONAMI ACTIVATED" : "KONAMI DEACTIVATED");
+                writeTerminal(konamiActivated ? "★ KONAMI ACTIVATED" : "☆ KONAMI DEACTIVATED");
             }
         } else {
             konamiPosition = pressed === konamiSequence[0] ? 1 : 0;
