@@ -1,0 +1,3403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="yandex-verification" content="8f6423ae12d37481" />
+
+    <link rel="icon" type="image/png" href="favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Solors Store — Игры от Solors</title>
+    <meta name="description" content="Solors Store — каталог игр от Solors.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Solors">
+    <link rel="canonical" href="https://e-kleodev.github.io/solors.store/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="Solors Store">
+    <meta property="og:title" content="Solors Store — Игры от Solors">
+    <meta property="og:description" content="Каталог игр от Solors: описания, скриншоты и доступные для скачивания игры.">
+    <meta property="og:url" content="https://e-kleodev.github.io/solors.store/">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Solors Store — Игры от Solors">
+    <meta name="twitter:description" content="Каталог игр от Solors: описания, скриншоты и доступные для скачивания игры.">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Solors Games",
+      "alternateName": "Solors Store — Игры от Solors",
+      "url": "https://e-kleodev.github.io/solors.store/",
+      "description": "Каталог игр от Solors с описаниями, скриншотами и доступными для скачивания играми.",
+      "inLanguage": "ru"
+    }
+    </script>
+
+    <style>
+
+        /* =========================================================
+           ШРИФТЫ ТЕМ
+           ========================================================= */
+
+        /*
+
+           @font-face {
+               font-family: "Minecraft";
+               src: url("themes/minecraft/font.woff2");
+           }
+
+           @font-face {
+               font-family: "Deltarune";
+               src: url("themes/deltarune/font.woff2");
+           }
+        */
+
+
+        /* =========================================================
+           ЕДИНАЯ СИСТЕМА ОФОРМЛЕНИЯ ТЕМ
+           ========================================================= */
+
+        :root {
+            --theme-accent: #ff0055;
+            --theme-border: #ffffff;
+            --theme-card-bg: #000000;
+            --theme-main-bg: rgba(17, 17, 17, 0.96);
+            --theme-text: #ffffff;
+            --theme-muted: #888888;
+            --theme-button-bg: #ffffff;
+            --theme-button-text: #000000;
+        }
+
+        body.theme-default {
+            --theme-accent: #ff0055;
+            --theme-border: #ffffff;
+            --theme-card-bg: #000000;
+            --theme-main-bg: rgba(17, 17, 17, 0.96);
+            --theme-text: #ffffff;
+            --theme-muted: #888888;
+            --theme-button-bg: #ffffff;
+            --theme-button-text: #000000;
+        }
+
+        body.theme-none {
+            --theme-accent: #0000ee;
+            --theme-border: transparent;
+            --theme-card-bg: transparent;
+            --theme-main-bg: transparent;
+            --theme-text: #000000;
+            --theme-muted: #000000;
+            --theme-button-bg: transparent;
+            --theme-button-text: #0000ee;
+        }
+
+        body.theme-minecraft {
+            --theme-accent: #66cc44;
+            --theme-border: #555555;
+            --theme-card-bg: rgba(20, 20, 20, 0.95);
+            --theme-main-bg: rgba(20, 20, 20, 0.94);
+            --theme-text: #ffffff;
+            --theme-muted: #aaaaaa;
+            --theme-button-bg: #55aa33;
+            --theme-button-text: #ffffff;
+        }
+
+        body.theme-deltarune {
+            --theme-accent: #ffffff;
+            --theme-border: #ffffff;
+            --theme-card-bg: #050514;
+            --theme-main-bg: rgba(5, 5, 20, 0.96);
+            --theme-text: #ffffff;
+            --theme-muted: #8888aa;
+            --theme-button-bg: #ffffff;
+            --theme-button-text: #000000;
+        }
+
+        body.theme-classic {
+            --theme-accent: #0000ee;
+            --theme-border: #333333;
+            --theme-card-bg: #fffdf5;
+            --theme-main-bg: rgba(255, 250, 235, 0.96);
+            --theme-text: #1a1a1a;
+            --theme-muted: #666666;
+            --theme-button-bg: #333333;
+            --theme-button-text: #ffffff;
+        }
+
+        body.theme-miami {
+            --theme-accent: #ff4fa3;
+            --theme-border: #ff75b5;
+            --theme-card-bg: rgba(20, 13, 35, 0.94);
+            --theme-main-bg: rgba(15, 10, 31, 0.91);
+            --theme-text: #fff4fb;
+            --theme-muted: #c5a9c7;
+            --theme-button-bg: #ff4fa3;
+            --theme-button-text: #170d2a;
+        }
+
+        body.theme-miami {
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        /* =========================================================
+           ОБЩИЕ СТИЛИ
+           ========================================================= */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-image: url("background.jpeg");
+            background-color: #000000;
+
+            background-position: center center;
+            background-repeat: repeat;
+            background-size: min(800px, 100%);
+            background-attachment: fixed;
+
+            color: #ffffff;
+
+            font-family: "Courier New", Courier, monospace;
+            line-height: 1.6;
+
+            padding: 20px;
+
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+
+            min-height: 100vh;
+
+            transition:
+                background-color 0.3s ease,
+                color 0.3s ease;
+        }
+
+
+        /* =========================================================
+           ОСНОВНОЙ КОНТЕЙНЕР
+           ========================================================= */
+
+        .main-container {
+            background-color: var(--theme-main-bg);
+
+            width: 100%;
+            max-width: 800px;
+
+            border: 3px double var(--theme-border);
+
+            padding: 30px;
+
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+
+            word-wrap: break-word;
+        }
+
+
+        /* =========================================================
+           HEADER
+           ========================================================= */
+
+        header {
+            text-align: center;
+
+            border-bottom: 2px dashed #ffffff;
+
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 10px;
+        }
+
+        .store-logo {
+            width: var(--store-logo-width, auto);
+            height: var(--store-logo-height, auto);
+            max-width: 100%;
+
+            display: block;
+
+            margin: 0 auto;
+            object-fit: contain;
+        }
+
+        /* =========================================================
+           РАЗМЕР ЛОГОТИПОВ SOLORS STORE
+           Менять width/height здесь, чтобы отдельно настроить
+           solorsstore_default.png, solorsstore_minecraft.png,
+           solorsstore_deltarune.png и solorsstore_classic.png.
+           auto = сохранить пропорции.
+           ========================================================= */
+
+        body.theme-default {
+            --store-logo-width: 650px;
+            --store-logo-height: auto;
+        }
+
+        body.theme-minecraft {
+            --store-logo-width: 5500px;
+            --store-logo-height: auto;
+        }
+
+        body.theme-deltarune {
+            --store-logo-width: 650px;
+            --store-logo-height: auto;
+        }
+
+        body.theme-classic {
+            --store-logo-width: 400px;
+            --store-logo-height: auto;
+        }
+
+        body.theme-miami {
+            --store-logo-width: 650px;
+            --store-logo-height: auto;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+
+            text-transform: uppercase;
+
+            color: #888888;
+        }
+
+
+        /* =========================================================
+           ИГРЫ
+           ========================================================= */
+
+        .games-list {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 30px;
+
+            width: 100%;
+        }
+
+        .game-card {
+            border: 1px solid #ffffff;
+
+            padding: 25px;
+
+            background: #000000;
+
+            width: 100%;
+            height: auto;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: flex-start;
+        }
+
+        .game-header {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            border-bottom: 1px dashed #333333;
+
+            width: 100%;
+
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .game-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1.35;
+        }
+
+        .game-name {
+            display: block;
+        }
+
+        .recommendation-label {
+             color: #ff0000;
+             font-weight: bold;
+             margin: 0 0 2px 0;
+             white-space: nowrap;
+             line-height: 1.2;
+        }
+
+        body.theme-none .recommendation-label {
+             color: #0000ee;
+             font-weight: bold;
+             margin: 0 0 2px 0;
+        }
+
+        .game-date {
+            font-size: 0.85rem;
+
+            font-weight: normal;
+
+            color: #777777;
+
+            white-space: nowrap;
+        }
+
+        .versions-header {
+            width: 100%;
+
+            cursor: pointer;
+
+            user-select: none;
+        }
+
+        .versions-header:hover .game-title {
+            color: #ff0055;
+        }
+
+        .version-arrow {
+            margin-left: auto;
+
+            color: #888888;
+
+            font-size: 0.9rem;
+        }
+
+        .game-icon {
+            width: 32px;
+            height: 32px;
+
+            object-fit: contain;
+
+            display: inline-block;
+
+            filter: grayscale(100%);
+
+            flex-shrink: 0;
+        }
+
+        .game-header[data-has-icon="false"] .game-icon {
+            display: none !important;
+        }
+
+
+        /* =========================================================
+           ОПИСАНИЕ
+           ========================================================= */
+
+        .desc-container {
+            font-size: 0.95rem;
+
+            color: #cccccc;
+
+            margin-bottom: 15px;
+
+            width: 100%;
+
+            position: relative;
+        }
+
+        .game-desc {
+            display: -webkit-box;
+
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+
+            overflow: hidden;
+
+            white-space: normal;
+        }
+
+        .game-desc.expanded {
+            display: block;
+
+            overflow: visible;
+        }
+
+        .more-btn {
+            display: inline-block;
+
+            background: none;
+
+            border: none;
+
+            color: #ff0055;
+
+            font-family: inherit;
+
+            font-size: 1rem;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            padding: 2px 5px;
+
+            margin-top: 5px;
+        }
+
+        .more-btn:hover {
+            background-color: #ffffff;
+
+            color: #000000;
+        }
+
+
+        /* =========================================================
+           ВЕРСИИ
+           ========================================================= */
+
+        .versions-container {
+            width: 100%;
+
+            margin-bottom: 20px;
+        }
+
+        .versions-list {
+            display: none;
+
+            flex-direction: column;
+
+            gap: 8px;
+
+            margin-top: 10px;
+
+            padding-top: 10px;
+
+            border-top: 1px dashed #333333;
+        }
+
+        .versions-container.expanded .versions-list {
+            display: flex;
+        }
+
+        .version-item {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 10px;
+
+            border: 1px solid #333333;
+
+            background: #050505;
+        }
+
+        .version-name {
+            color: #cccccc;
+        }
+
+        .version-download {
+            color: #ffffff;
+
+            text-decoration: none;
+
+            border: 1px solid #ffffff;
+
+            padding: 5px 10px;
+
+            font-size: 0.8rem;
+
+            white-space: nowrap;
+        }
+
+        .version-download:hover {
+            background: #ffffff;
+
+            color: #000000;
+        }
+
+        .latest-version {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #cccccc;
+        }
+
+        .latest-label {
+            color: #666666;
+
+            font-size: 0.8rem;
+        }
+
+        .versions-container.has-multiple .latest-version {
+            cursor: pointer;
+        }
+
+        .versions-container.has-multiple .latest-version:hover {
+            color: #ff0055;
+        }
+
+
+        /* =========================================================
+           СКРИНШОТЫ
+           ========================================================= */
+
+        .screenshots-holder {
+            width: 100%;
+
+            margin-bottom: 20px;
+
+            padding-top: 10px;
+
+            position: relative;
+        }
+
+        .screenshots-holder[data-has-screen="false"] {
+            display: none !important;
+        }
+
+        .screen-title {
+            font-size: 0.8rem;
+
+            text-transform: uppercase;
+
+            color: #666666;
+
+            margin-bottom: 8px;
+        }
+
+        .slider-wrapper {
+            position: relative;
+
+            width: 100%;
+
+            display: flex;
+
+            align-items: center;
+        }
+
+        .screenshots-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(150px, 1fr));
+
+            gap: 10px;
+
+            width: 100%;
+        }
+
+        .screenshots-grid img {
+            cursor: zoom-in;
+            width: 100%;
+            height: auto;
+
+            border: 1px solid #333333;
+
+            filter: grayscale(100%);
+
+            transition:
+                filter 0.2s ease,
+                border-color 0.2s ease;
+
+            display: block;
+        }
+
+        .screenshots-grid img:hover {
+            filter: grayscale(0%);
+
+            border-color: #ffffff;
+        }
+
+        .slider-active .screenshots-grid {
+            display: block;
+
+            overflow: hidden;
+
+            text-align: center;
+
+            background: #111;
+
+            border: 1px solid #333333;
+        }
+
+        .slider-active .screenshots-grid img {
+            display: none;
+
+            max-height: 400px;
+
+            width: auto;
+
+            max-width: 100%;
+
+            margin: 0 auto;
+        }
+
+        .slider-active .screenshots-grid img.active {
+            display: block;
+        }
+
+        .slider-btn {
+            display: none;
+
+            position: absolute;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            background: #000000;
+
+            color: #ffffff;
+
+            border: 1px solid #ffffff;
+
+            font-family: inherit;
+
+            padding: 10px 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            z-index: 10;
+
+            user-select: none;
+        }
+
+        .slider-btn:hover {
+            background: #ffffff;
+
+            color: #000000;
+        }
+
+        .slider-active .slider-btn {
+            display: block;
+        }
+
+        .prev-btn {
+            left: -15px;
+        }
+
+        .next-btn {
+            right: -15px;
+        }
+
+        .slider-counter {
+            display: none;
+
+            text-align: center;
+
+            font-size: 0.8rem;
+
+            color: #888888;
+
+            margin-top: 5px;
+        }
+
+        .slider-active .slider-counter {
+            display: block;
+        }
+
+
+        /* =========================================================
+           КНОПКИ
+           ========================================================= */
+
+        .download-btn {
+            display: inline-block;
+
+            background-color: #ffffff;
+
+            color: #000000;
+
+            padding: 12px 24px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            font-size: 0.9rem;
+
+            border: 2px solid #ffffff;
+
+            transition: all 0.2s ease;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            margin-top: auto;
+        }
+
+        .download-btn:hover {
+            background-color: #000000;
+
+            color: #ffffff;
+
+            cursor: pointer;
+        }
+
+
+
+        /* Просмотр скриншотов */
+        #screenshot-viewer {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 64px 18px 78px;
+            background: rgba(0, 0, 0, .9);
+            touch-action: none;
+        }
+        #screenshot-viewer.open { display: flex; }
+        #screenshot-viewer-image {
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            transform-origin: center center;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-drag: none;
+            will-change: transform;
+        }
+        #screenshot-viewer-image.dragging { cursor: grabbing; }
+        #screenshot-viewer-toolbar {
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            background: rgba(0, 0, 0, .78);
+            border: 1px solid #777;
+            border-radius: 6px;
+            z-index: 1;
+            white-space: nowrap;
+        }
+        #screenshot-viewer-toolbar button {
+            min-width: 38px;
+            padding: 7px 10px;
+            color: #fff;
+            background: #222;
+            border: 1px solid #aaa;
+            font: inherit;
+            cursor: pointer;
+        }
+        #screenshot-viewer-toolbar button:hover {
+            color: #000;
+            background: #fff;
+        }
+        #screenshot-viewer-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 2;
+            padding: 7px 13px;
+            color: #fff;
+            background: #222;
+            border: 1px solid #fff;
+            font: inherit;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        #screenshot-viewer-hint {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ddd;
+            font-size: .8rem;
+            text-align: center;
+            pointer-events: none;
+        }
+        body.theme-miami #screenshot-viewer-toolbar button {
+            color: #120d2b;
+            background: linear-gradient(100deg, #ff4fa3, #40daff);
+            border-color: #ffb0d2;
+        }
+        body.theme-miami #screenshot-viewer-close {
+            color: #120d2b;
+            background: #40daff;
+            border-color: #ff75b5;
+        }
+        @media (max-width: 600px) {
+            #screenshot-viewer { padding: 76px 8px 68px; }
+            #screenshot-viewer-toolbar { top: 12px; left: 8px; transform: none; gap: 5px; }
+            #screenshot-viewer-toolbar button { min-width: 34px; padding: 7px 8px; }
+            #screenshot-viewer-close { top: 12px; right: 8px; }
+        }
+
+        /* =========================================================
+           FOOTER
+           ========================================================= */
+
+        footer {
+            margin-top: 40px;
+
+            border-top: 1px solid #333333;
+
+            padding-top: 20px;
+
+            text-align: center;
+
+            font-size: 0.8rem;
+
+            color: #666666;
+        }
+
+
+        /* =========================================================
+           MOBILE
+           ========================================================= */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .main-container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .game-card {
+                padding: 15px;
+            }
+
+            .prev-btn {
+                left: 0;
+            }
+
+            .next-btn {
+                right: 0;
+            }
+
+            .game-date {
+                white-space: normal;
+            }
+
+            .version-item {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+        }
+
+
+        /* =========================================================
+           NONE
+           Только текст и гиперссылки
+           ========================================================= */
+
+        body.theme-none {
+            background: #ffffff;
+
+            color: #000000;
+
+            font-family: "Times New Roman", Times, serif;
+
+            line-height: normal;
+
+            padding: 8px;
+
+            display: block;
+
+            min-height: 100vh;
+        }
+
+        body.theme-none .main-container {
+            background: transparent;
+
+            width: auto;
+
+            max-width: none;
+
+            border: none;
+
+            padding: 0;
+
+            box-shadow: none;
+        }
+
+        body.theme-none header {
+            text-align: left;
+
+            border: none;
+
+            padding: 0;
+
+            margin: 0 0 20px 0;
+        }
+
+        body.theme-none header h1 {
+            font-size: 2em;
+
+            letter-spacing: normal;
+
+            margin-bottom: 10px;
+        }
+
+        body.theme-none .store-logo {
+            display: none;
+        }
+
+        body.theme-none header h1::after {
+            content: "SOLORS STORE";
+        }
+
+        body.theme-none .subtitle {
+            font-size: 1rem;
+
+            text-transform: none;
+
+            color: #000000;
+        }
+
+        body.theme-none .games-list {
+            display: block;
+        }
+
+        body.theme-none .game-card {
+            border: none;
+
+            padding: 0;
+
+            margin-bottom: 30px;
+
+            background: transparent;
+
+            width: auto;
+
+            display: block;
+        }
+
+        body.theme-none .game-header {
+            display: block;
+
+            border: none;
+
+            padding: 0;
+
+            margin: 0 0 10px 0;
+        }
+
+        body.theme-none .game-icon {
+            display: none !important;
+        }
+
+        body.theme-none .game-title {
+            font-size: 1.5rem;
+
+            font-weight: bold;
+        }
+
+        body.theme-none .game-date {
+            color: #000000;
+
+            white-space: normal;
+        }
+
+        body.theme-none .desc-container {
+            font-size: 1rem;
+
+            color: #000000;
+
+            margin-bottom: 10px;
+        }
+
+        body.theme-none .game-desc {
+            display: block;
+
+            color: #000000;
+        }
+
+        body.theme-none .more-btn {
+            color: #0000ee;
+
+            font-family: "Times New Roman", Times, serif;
+
+            font-size: 1rem;
+
+            font-weight: normal;
+
+            padding: 0;
+
+            margin: 5px 0 0 0;
+        }
+
+        body.theme-none .more-btn:hover {
+            background: transparent;
+
+            color: #551a8b;
+        }
+
+        body.theme-none .versions-container {
+            margin-bottom: 10px;
+        }
+
+        body.theme-none .latest-version {
+            color: #000000;
+        }
+
+        body.theme-none .latest-label {
+            color: #000000;
+
+            font-size: 1rem;
+        }
+
+        body.theme-none .download-btn {
+            background: transparent;
+
+            color: #0000ee;
+
+            border: none;
+
+            padding: 0;
+
+            margin: 0;
+
+            font-family: "Times New Roman", Times, serif;
+
+            font-size: 1rem;
+
+            font-weight: normal;
+
+            text-transform: none;
+
+            letter-spacing: normal;
+        }
+
+        body.theme-none .download-btn:hover {
+            background: transparent;
+
+            color: #551a8b;
+        }
+
+        body.theme-none .screenshots-holder {
+            display: none !important;
+        }
+
+        body.theme-none footer {
+            border: none;
+
+            color: #000000;
+
+            text-align: left;
+
+            margin-top: 30px;
+
+            padding: 0;
+
+            font-size: 1rem;
+        }
+
+        body.theme-none a {
+            color: #0000ee;
+        }
+
+        body.theme-none a:visited {
+            color: #551a8b;
+        }
+
+
+        /* =========================================================
+           MINECRAFT
+           ========================================================= */
+
+        body.theme-minecraft {
+            background-color: #3c8f29;
+
+            color: #ffffff;
+
+            font-family:
+                "Minecraft",
+                "Courier New",
+                monospace;
+
+            background-position: center;
+            background-repeat: repeat;
+            background-size: cover;
+        }
+
+        body.theme-minecraft .main-container {
+            background-color: rgba(20, 20, 20, 0.94);
+
+            border: 4px solid #555555;
+
+            box-shadow:
+                0 0 0 3px #222222,
+                0 0 30px rgba(0, 0, 0, 0.9);
+        }
+
+        body.theme-minecraft header {
+            border-bottom: 3px solid #555555;
+        }
+
+        body.theme-minecraft .game-card {
+            background: rgba(20, 20, 20, 0.95);
+
+            border: 3px solid #555555;
+
+            box-shadow:
+                inset 0 0 0 2px #222222;
+        }
+
+        body.theme-minecraft .game-header {
+            border-bottom: 2px solid #555555;
+        }
+
+        body.theme-minecraft .game-title {
+            text-shadow: 2px 2px #000000;
+        }
+
+        body.theme-minecraft .download-btn {
+            background: #55aa33;
+
+            color: #ffffff;
+
+            border: 3px solid #222222;
+
+            box-shadow:
+                inset 0 0 0 2px #77cc55;
+        }
+
+        body.theme-minecraft .download-btn:hover {
+            background: #77cc55;
+
+            color: #ffffff;
+        }
+
+        body.theme-minecraft .more-btn {
+            color: #66cc44;
+        }
+
+        body.theme-minecraft .more-btn:hover {
+            background: #66cc44;
+
+            color: #000000;
+        }
+
+        body.theme-minecraft .screenshots-grid img {
+            border-color: #555555;
+        }
+
+
+        /* =========================================================
+           DELTARUNE
+           ========================================================= */
+
+        body.theme-deltarune {
+            background-color: #050514;
+
+            color: #ffffff;
+
+            font-family:
+                "Deltarune",
+                "Courier New",
+                monospace;
+
+            background-position: center;
+            background-repeat: repeat;
+            background-size: cover;
+        }
+
+        body.theme-deltarune .main-container {
+            background-color: rgba(5, 5, 20, 0.96);
+
+            border: 3px solid #ffffff;
+
+            box-shadow:
+                0 0 20px rgba(80, 80, 255, 0.5),
+                0 0 40px rgba(0, 0, 0, 0.9);
+        }
+
+        body.theme-deltarune header {
+            border-bottom: 2px dashed #ffffff;
+        }
+
+        body.theme-deltarune .game-card {
+            background: #050514;
+
+            border: 2px solid #ffffff;
+
+            box-shadow:
+                0 0 10px rgba(80, 80, 255, 0.25);
+        }
+
+        body.theme-deltarune .game-title {
+            text-shadow:
+                2px 2px #000000,
+                0 0 5px #ffffff;
+        }
+
+        body.theme-deltarune .download-btn {
+            background: #ffffff;
+
+            color: #000000;
+
+            border: 2px solid #ffffff;
+        }
+
+        body.theme-deltarune .download-btn:hover {
+            background: #000000;
+
+            color: #ffffff;
+        }
+
+        body.theme-deltarune .more-btn {
+            color: #ffffff;
+        }
+
+        body.theme-deltarune .more-btn:hover {
+            background: #ffffff;
+
+            color: #000000;
+        }
+
+
+        /* =========================================================
+           CLASSIC
+           ========================================================= */
+
+        body.theme-classic {
+            background-color: #f2ead3;
+
+            color: #1a1a1a;
+
+            font-family:
+                "Times New Roman",
+                Times,
+                serif;
+
+            background-position: center;
+            background-repeat: repeat;
+            background-size: cover;
+        }
+
+        body.theme-classic .main-container {
+            background-color: rgba(255, 250, 235, 0.96);
+
+            border: 2px solid #333333;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        body.theme-classic header {
+            border-bottom: 2px solid #333333;
+        }
+
+        body.theme-classic .subtitle {
+            color: #555555;
+        }
+
+        body.theme-classic .game-card {
+            background: #fffdf5;
+
+            border: 1px solid #333333;
+        }
+
+        body.theme-classic .game-header,
+        body.theme-miami .game-header {
+            border-bottom: 1px solid #999999;
+        }
+
+        body.theme-classic .game-title,
+        body.theme-miami .game-title {
+            font-family:
+                "Times New Roman",
+                Times,
+                serif;
+        }
+
+        body.theme-classic .game-date,
+        body.theme-miami .game-date {
+            color: #666666;
+        }
+
+        body.theme-classic .desc-container {
+            color: #222222;
+        }
+
+        body.theme-classic .more-btn,
+        body.theme-miami .more-btn {
+            color: #0000ee;
+
+            font-family:
+                "Times New Roman",
+                Times,
+                serif;
+        }
+
+        body.theme-classic .more-btn:hover {
+            background: #000000;
+
+            color: #ffffff;
+        }
+
+        body.theme-classic .download-btn,
+        body.theme-miami .download-btn {
+            background: #333333;
+
+            color: #ffffff;
+
+            border: 2px solid #333333;
+
+            font-family:
+                "Times New Roman",
+                Times,
+                serif;
+        }
+
+        body.theme-classic .download-btn:hover {
+            background: #ffffff;
+
+            color: #000000;
+        }
+
+        body.theme-classic footer {
+            color: #555555;
+
+            border-top-color: #999999;
+        }
+
+
+
+        /* =========================================================
+           MIAMI
+           ========================================================= */
+        
+        body.theme-miami {
+            background-color: #120d2b;
+            color: #fff4fb;
+            font-family: "Trebuchet MS", "Arial", sans-serif;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        body.theme-miami .main-container {
+            background: linear-gradient(160deg, rgba(20,13,43,.94), rgba(38,13,48,.91));
+            border: 2px solid #ff75b5;
+            border-radius: 0px;
+            box-shadow: 0 0 22px rgba(255,65,160,.32), 0 0 48px rgba(64,218,255,.16);
+        }
+        body.theme-miami header {
+            border-bottom: 2px solid #40daff;
+            border-image: linear-gradient(90deg, #ff4fa3, #40daff) 1;
+        }
+        body.theme-miami h1,
+        body.theme-miami .game-title {
+            font-family: "Trebuchet MS", "Arial", sans-serif;
+            letter-spacing: .4px;
+            text-shadow: 0 0 12px rgba(255,79,163,.28);
+        }
+        body.theme-miami .subtitle {
+            color: #65e5ff;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+        body.theme-miami .game-card {
+            background: linear-gradient(145deg, rgba(25,16,48,.97), rgba(44,17,53,.94));
+            border: 1px solid rgba(255,117,181,.8);
+            border-radius: 0px;
+            box-shadow: 0 6px 22px rgba(0,0,0,.28), inset 0 0 18px rgba(64,218,255,.04);
+        }
+        body.theme-miami .game-header { border-bottom: 1px solid rgba(64,218,255,.55); }
+        body.theme-miami .game-title,
+        body.theme-miami .version-name,
+        body.theme-miami .latest-version { color: #fff4fb; }
+        body.theme-miami .game-date,
+        body.theme-miami .desc-container { color: #d7c3df; }
+        body.theme-miami .recommendation-label {
+            color: #ffdf70;
+            text-shadow: 0 0 8px rgba(255,223,112,.35);
+        }
+        body.theme-miami .more-btn,
+        body.theme-miami .versions-container.has-multiple .latest-version:hover,
+        body.theme-miami .versions-header:hover .game-title { color: #40daff; }
+        body.theme-miami .more-btn:hover {
+            background: #40daff;
+            color: #120d2b;
+            border-radius: 4px;
+        }
+        body.theme-miami .version-item {
+            background: rgba(12,9,29,.88);
+            border: 1px solid rgba(64,218,255,.45);
+            border-radius: 7px;
+        }
+        body.theme-miami .version-download {
+            color: #65e5ff;
+            border: 1px solid #40daff;
+            border-radius: 5px;
+        }
+        body.theme-miami .version-download:hover { background: #40daff; color: #120d2b; }
+        body.theme-miami .download-btn {
+            background: linear-gradient(100deg, #ff4fa3, #ff8a75);
+            color: #190d2b;
+            border: 1px solid #ffb0d2;
+            border-radius: 5px;
+            box-shadow: 0 0 16px rgba(255,79,163,.25);
+            font-family: "Trebuchet MS", "Arial", sans-serif;
+        }
+        body.theme-miami .download-btn:hover {
+            background: #40daff;
+            color: #120d2b;
+            border-color: #8af0ff;
+        }
+        body.theme-miami .screenshots-grid.has-images {
+            position: relative;
+        }
+        body.theme-miami .screenshots-grid.has-images::after {
+            content: "";
+            position: absolute;
+            inset: -5px;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(
+                125deg,
+                #ffd166 0%,
+                #ff9b71 22%,
+                #f15bb5 48%,
+                #9b5de5 72%,
+                #596bff 88%,
+                #ffd166 100%
+            );
+            background-size: 300% 300%;
+            animation: miami-sunset-flow 14s ease-in-out infinite;
+            mix-blend-mode: color;
+            opacity: .88;
+            filter: blur(12px);
+            transition: opacity .7s ease;
+        }
+        body.theme-miami .screenshots-grid.has-images:hover::after {
+            opacity: 0;
+        }
+        body.theme-miami .screenshots-grid img {
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(64,218,255,.65);
+            border-radius: 0px;
+            filter: grayscale(1) blur(3.5px) brightness(.88);
+            transition:
+                filter .9s ease,
+                border-color .7s ease;
+        }
+        body.theme-miami .screenshots-grid img:hover {
+            filter: grayscale(0) blur(0) brightness(1);
+            border-color: #ff75b5;
+        }
+        @keyframes miami-sunset-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        body.theme-miami .slider-active .screenshots-grid {
+            background: rgba(10,8,25,.92);
+            border: 1px solid #40daff;
+            border-radius: 0px;
+        }
+        body.theme-miami .slider-btn {
+            background: rgba(18,13,43,.92);
+            color: #65e5ff;
+            border: 1px solid #40daff;
+            border-radius: 6px;
+        }
+        body.theme-miami .slider-btn:hover { background: #40daff; color: #120d2b; }
+        body.theme-miami footer {
+            color: #bda5c8;
+            border-top: 1px solid rgba(255,117,181,.5);
+        }
+
+
+        /* CHRISTMAS */
+        body.theme-christmas {
+            --theme-accent: #d7ecff;
+            --theme-border: #b8d8f5;
+            --theme-card-bg: rgba(5,20,48,.94);
+            --theme-main-bg: rgba(5,18,45,.94);
+            --theme-text: #f4f8ff;
+            --theme-muted: #b7cce5;
+            --theme-button-bg: #b91f35;
+            --theme-button-text: #fff;
+            background-color: #061638;
+            background-image: linear-gradient(145deg,#061638 0%,#102e5c 48%,#07152f 100%) !important;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            background-attachment: fixed;
+            color: #f4f8ff;
+            font-family: "Trebuchet MS",Arial,sans-serif;
+            --store-logo-width: 650px;
+            --store-logo-height: auto;
+        }
+        body.theme-christmas .main-container {
+            background: linear-gradient(155deg,rgba(7,27,62,.96),rgba(10,39,75,.94));
+            border: 2px solid #b8d8f5;
+            box-shadow: 0 0 28px rgba(90,160,230,.22),0 0 55px rgba(0,0,0,.55);
+        }
+        body.theme-christmas header { border-bottom: 2px solid #b8d8f5; }
+        body.theme-christmas .subtitle { color:#d7eaff; letter-spacing:2px; }
+        body.theme-christmas .game-card {
+            background:linear-gradient(145deg,rgba(8,29,65,.98),rgba(13,46,82,.96));
+            border:1px solid #6f9fc9;
+            box-shadow:inset 0 0 18px rgba(150,200,255,.06),0 5px 18px rgba(0,0,0,.25);
+        }
+        body.theme-christmas .game-header { border-bottom:1px dashed #7faed8; }
+        body.theme-christmas .game-title,
+        body.theme-christmas .version-name,
+        body.theme-christmas .latest-version { color:#f4f8ff; }
+        body.theme-christmas .game-date,
+        body.theme-christmas .desc-container { color:#c5d8ee; }
+        body.theme-christmas .recommendation-label { color:#ff6b78; }
+        body.theme-christmas .more-btn,
+        body.theme-christmas .versions-container.has-multiple .latest-version:hover,
+        body.theme-christmas .versions-header:hover .game-title { color:#a9dcff; }
+        body.theme-christmas .more-btn:hover { background:#d7ecff;color:#071a38; }
+        body.theme-christmas .version-item { background:rgba(3,17,42,.9);border:1px solid #527da8; }
+        body.theme-christmas .version-download { color:#d7ecff;border:1px solid #8dbbe5; }
+        body.theme-christmas .version-download:hover { background:#d7ecff;color:#071a38; }
+        body.theme-christmas .download-btn {
+            background:linear-gradient(100deg,#a9162e,#d52d42);
+            color:#fff;border:1px solid #f08a98;
+            box-shadow:0 0 14px rgba(205,40,65,.22);
+            font-family:"Trebuchet MS",Arial,sans-serif;
+        }
+        body.theme-christmas .download-btn:hover { background:#d7ecff;color:#071a38;border-color:#fff; }
+       
+        body.theme-christmas .screenshots-grid img {
+            border-color:#6f9fc9;
+            filter: grayscale(1) sepia(1) hue-rotate(175deg) saturate(2.2) blur(1px);
+            transition: filter .25s ease, border-color .25s ease;
+        }
+        body.theme-christmas .screenshots-grid img:hover {
+            filter: none;
+            border-color:#c5e5ff;
+        }
+        body.theme-christmas .slider-active .screenshots-grid { background:#061638;border-color:#6f9fc9; }
+        body.theme-christmas .slider-btn { background:rgba(5,22,52,.94);color:#e8f4ff;border-color:#a9cbea; }
+        body.theme-christmas .slider-btn:hover { background:#d7ecff;color:#071a38; }
+        body.theme-christmas footer { color:#a9c2df;border-top-color:#527da8; }
+        body.theme-christmas #terminal-window { border-color:#b8d8f5;box-shadow:0 0 24px rgba(90,160,230,.25); }
+        body.theme-christmas #terminal-topbar { color:#fff;background:linear-gradient(100deg,#8f1429,#c52a40);border-bottom-color:#b8d8f5; }
+        body.theme-christmas #terminal-toggle { color:#fff;background:#8f1429;border-color:#d7ecff; }
+
+        #christmas-snow {
+            position:fixed;inset:0;z-index:9000;overflow:hidden;
+            pointer-events:none;display:none;
+        }
+        body.theme-christmas #christmas-snow { display:block; }
+        .christmas-snowflake {
+            position:absolute;top:-12px;left:var(--snow-left);
+            color:#fff;opacity:var(--snow-opacity);font-size:var(--snow-size);
+            text-shadow:0 0 7px rgba(220,240,255,.75);
+            animation:christmas-snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+            will-change:transform;
+        }
+        @keyframes christmas-snow-fall {
+            0% { transform:translate3d(0,-5vh,0) rotate(0deg); }
+            100% { transform:translate3d(var(--snow-drift),110vh,0) rotate(360deg); }
+        }
+
+        /* BIRTHDAY */
+        body.theme-birthday {
+            --theme-accent: #ffd2f0;
+            --theme-border: #ff9bd5;
+            --theme-card-bg: rgba(53, 20, 67, .94);
+            --theme-main-bg: rgba(42, 16, 58, .94);
+            --theme-text: #fff3fc;
+            --theme-muted: #e7c4e1;
+            --theme-button-bg: #e64fa7;
+            --theme-button-text: #fff;
+            background-color: #241033;
+            background-image: radial-gradient(circle at 15% 15%, #713b86 0%, transparent 35%),
+                              radial-gradient(circle at 85% 80%, #9b367e 0%, transparent 38%),
+                              linear-gradient(145deg, #241033 0%, #482052 52%, #241033 100%) !important;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            background-attachment: fixed;
+            color: #fff3fc;
+            font-family: "Trebuchet MS", Arial, sans-serif;
+            --store-logo-width: 650px;
+            --store-logo-height: auto;
+        }
+        body.theme-birthday .main-container {
+            background: linear-gradient(155deg, rgba(55, 24, 72, .97), rgba(75, 29, 78, .95));
+            border: 2px solid #ff9bd5;
+            box-shadow: 0 0 28px rgba(255, 115, 199, .2), 0 0 55px rgba(0,0,0,.5);
+        }
+        body.theme-birthday header { border-bottom: 2px solid #ff9bd5; }
+        body.theme-birthday .subtitle { color: #ffd2f0; letter-spacing: 2px; }
+        body.theme-birthday .game-card {
+            background: linear-gradient(145deg, rgba(64, 29, 79, .98), rgba(88, 37, 83, .96));
+            border: 1px solid #d878b7;
+            box-shadow: inset 0 0 18px rgba(255, 190, 235, .06), 0 5px 18px rgba(0,0,0,.25);
+        }
+        body.theme-birthday .game-header { border-bottom: 1px dashed #d878b7; }
+        body.theme-birthday .game-title,
+        body.theme-birthday .version-name,
+        body.theme-birthday .latest-version { color: #fff3fc; }
+        body.theme-birthday .game-date,
+        body.theme-birthday .desc-container { color: #e7c4e1; }
+        body.theme-birthday .recommendation-label { color: #ffcf70; }
+        body.theme-birthday .more-btn,
+        body.theme-birthday .versions-container.has-multiple .latest-version:hover,
+        body.theme-birthday .versions-header:hover .game-title { color: #ffb6e3; }
+        body.theme-birthday .more-btn:hover { background: #ffd2f0; color: #35143f; }
+        body.theme-birthday .version-item { background: rgba(43, 17, 56, .92); border: 1px solid #a95391; }
+        body.theme-birthday .version-download { color: #ffd2f0; border: 1px solid #d878b7; }
+        body.theme-birthday .version-download:hover { background: #ffd2f0; color: #35143f; }
+        body.theme-birthday .download-btn {
+            background: linear-gradient(100deg, #c8328b, #ed69b5);
+            color: #fff; border: 1px solid #ffb6e3;
+            box-shadow: 0 0 14px rgba(230, 79, 167, .22);
+            font-family: "Trebuchet MS", Arial, sans-serif;
+        }
+        body.theme-birthday .download-btn:hover { background: #ffd2f0; color: #35143f; border-color: #fff; }
+        body.theme-birthday .slider-btn { background: rgba(53, 20, 67, .94); color: #fff0fa; border-color: #ff9bd5; }
+        body.theme-birthday .slider-btn:hover { background: #ffd2f0; color: #35143f; }
+        body.theme-birthday footer { color: #e7c4e1; border-top-color: #a95391; }
+        body.theme-birthday #terminal-window { border-color: #ff9bd5; box-shadow: 0 0 24px rgba(255, 115, 199, .22); }
+        body.theme-birthday #terminal-topbar { color: #fff; background: linear-gradient(100deg, #9d347d, #d64d9e); border-bottom-color: #ff9bd5; }
+        body.theme-birthday #terminal-toggle { color: #fff; background: #b83c8d; border-color: #ffd2f0; }
+
+        /* =========================================================
+           ОБЩИЕ ЭЛЕМЕНТЫ, ЗАВИСЯЩИЕ ОТ ТЕМЫ
+           ========================================================= */
+
+        body.theme-default .game-title,
+        body.theme-minecraft .game-title,
+        body.theme-deltarune .game-title,
+        body.theme-classic .game-title {
+            color: var(--theme-text);
+        }
+
+        body.theme-default .game-header,
+        body.theme-minecraft .game-header,
+        body.theme-deltarune .game-header,
+        body.theme-classic .game-header {
+            border-bottom-color: var(--theme-border);
+        }
+
+        body.theme-default .game-date,
+        body.theme-minecraft .game-date,
+        body.theme-deltarune .game-date,
+        body.theme-classic .game-date {
+            color: var(--theme-muted);
+        }
+
+        body.theme-default .more-btn,
+        body.theme-minecraft .more-btn,
+        body.theme-deltarune .more-btn,
+        body.theme-classic .more-btn {
+            color: var(--theme-accent);
+        }
+
+        body.theme-default .version-download,
+        body.theme-minecraft .version-download,
+        body.theme-deltarune .version-download,
+        body.theme-classic .version-download,
+        body.theme-miami .version-download {
+            border-color: var(--theme-border);
+            color: var(--theme-text);
+        }
+
+        body.theme-default .download-btn,
+        body.theme-minecraft .download-btn,
+        body.theme-deltarune .download-btn,
+        body.theme-classic .download-btn {
+            background: var(--theme-button-bg);
+            color: var(--theme-button-text);
+        }
+
+        /* =========================================================
+           ВСТРОЕННАЯ КОМАНДНАЯ СТРОКА
+           ========================================================= */
+
+        #terminal-toggle {
+            position: fixed;
+            top: 14px;
+            right: 14px;
+            z-index: 9998;
+            padding: 9px 13px;
+            border: 2px solid var(--theme-accent);
+            background: var(--theme-card-bg);
+            color: var(--theme-text);
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 12px rgba(0,0,0,.35);
+        }
+
+        #terminal-toggle:hover {
+            background: var(--theme-button-bg);
+            color: var(--theme-button-text);
+        }
+
+        #terminal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(0,0,0,.72);
+            font-family: inherit;
+        }
+
+        #terminal-overlay.open {
+            display: flex;
+        }
+
+        #terminal-window {
+            width: min(720px, 100%);
+            max-height: min(560px, 85vh);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            color: var(--theme-text);
+            background: var(--theme-main-bg);
+            border: 2px solid var(--theme-accent);
+            box-shadow: 0 0 28px rgba(0,0,0,.65);
+        }
+
+        #terminal-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 14px;
+            color: var(--theme-button-text);
+            background: var(--theme-button-bg);
+            border-bottom: 1px solid var(--theme-accent);
+            font-weight: bold;
+        }
+
+        #terminal-close {
+            border: 1px solid currentColor;
+            padding: 2px 9px;
+            color: inherit;
+            background: transparent;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        #terminal-output {
+            min-height: 180px;
+            max-height: 390px;
+            overflow-y: auto;
+            padding: 16px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font: inherit;
+            font-size: .92rem;
+        }
+
+        #terminal-form {
+            display: flex;
+            gap: 8px;
+            padding: 12px;
+            border-top: 1px solid var(--theme-accent);
+        }
+
+        #terminal-prompt {
+            align-self: center;
+            color: var(--theme-accent);
+            font-weight: bold;
+        }
+
+        #terminal-input {
+            flex: 1;
+            min-width: 0;
+            padding: 9px;
+            border: 1px solid var(--theme-border);
+            outline: none;
+            color: var(--theme-text);
+            background: var(--theme-card-bg);
+            font: inherit;
+        }
+
+        #terminal-input:focus {
+            border-color: var(--theme-accent);
+        }
+
+        body.theme-none #terminal-toggle {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            color: #0000ee;
+            background: #ffffff;
+            border: 1px solid #0000ee;
+            box-shadow: none;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        body.theme-none #terminal-overlay {
+            background: rgba(255,255,255,.82);
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        body.theme-none #terminal-window {
+            color: #000000;
+            background: #ffffff;
+            border: 1px solid #000000;
+            box-shadow: none;
+        }
+
+        body.theme-none #terminal-topbar {
+            color: #000000;
+            background: #eeeeee;
+            border-bottom: 1px solid #000000;
+        }
+
+        body.theme-none #terminal-input {
+            color: #000000;
+            background: #ffffff;
+            border: 1px solid #777777;
+        }
+
+        body.theme-minecraft #terminal-window {
+            border: 4px solid #555555;
+            box-shadow: 0 0 0 3px #222222, 0 0 28px rgba(0,0,0,.8);
+        }
+
+        body.theme-minecraft #terminal-topbar {
+            background: #55aa33;
+            color: #ffffff;
+            border-bottom: 3px solid #222222;
+        }
+
+        body.theme-deltarune #terminal-window {
+            box-shadow: 0 0 20px rgba(80,80,255,.5);
+        }
+
+        body.theme-deltarune #terminal-topbar {
+            background: #ffffff;
+            color: #000000;
+        }
+
+        body.theme-classic #terminal-window {
+            border: 2px solid #333333;
+            box-shadow: 0 5px 20px rgba(0,0,0,.3);
+        }
+
+        body.theme-classic #terminal-topbar {
+            background: #333333;
+            color: #ffffff;
+        }
+
+        body.theme-miami #terminal-window {
+            border: 2px solid #ff75b5;
+            box-shadow: 0 0 22px rgba(255,65,160,.32), 0 0 48px rgba(64,218,255,.16);
+        }
+
+        body.theme-miami #terminal-topbar {
+            background: linear-gradient(100deg, #ff4fa3, #40daff);
+            color: #120d2b;
+            border-bottom: 1px solid #40daff;
+        }
+
+        @media (max-width: 600px) {
+            #terminal-toggle {
+                top: 8px;
+                right: 8px;
+                padding: 7px 10px;
+                font-size: .8rem;
+            }
+
+            #terminal-form {
+                padding: 9px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<div class="main-container">
+
+    <header>
+
+        <h1>
+            <img
+                id="store-logo"
+                src="solorsstore_default.png"
+                alt="SOLORS STORE"
+                class="store-logo"
+            >
+        </h1>
+
+        <p class="subtitle">
+            Игры от Solors.
+        </p>
+
+    </header>
+
+
+    <main>
+
+        <div class="games-list">
+
+
+            <!-- =====================================================
+                 КАК ДОБАВИТЬ НОВУЮ ИГРУ
+                 =====================================================
+
+                 Скопируй целиком любой блок .game-card и вставь его
+                 перед закрывающим </div> списка .games-list.
+
+                 Затем измени:
+                 1. data-recommended="true/false"
+                    true  = игра наверху
+                    false = обычный порядок.
+
+                 2. Название игры внутри .game-title.
+
+                 3. Дату, способ скачивания и размер внутри .game-date.
+
+                 4. Описание внутри .game-desc.
+
+                 5. Версию внутри .latest-version.
+
+                 6. Ссылку на скачивание в href у .download-btn.
+
+                 7. Скриншоты:
+                    добавляй/удаляй <img src="..."> внутри
+                    .screenshots-grid.
+                    0 скриншотов: data-has-screen="false"
+                    1-2 скриншота: обычная сетка
+                    3+ скриншотов: автоматически включится слайдер.
+
+                 8. Иконку:
+                    поменяй src у .game-icon.
+                    Если иконка не нужна, оставь
+                    data-has-icon="false" у .game-header.
+
+                 9. Если нужно несколько версий, можно расширить
+                    .versions-container элементами .version-item.
+                    Для одной версии достаточно .latest-version.
+
+                 Пример:
+                 <div class="game-card" data-recommended="true">
+
+                 ===================================================== -->
+
+            <!-- =====================================================
+                 ИГРА 1
+                 ===================================================== -->
+
+            <div class="game-card" data-recommended="false">
+
+                <div
+                    class="game-header"
+                    data-has-icon="false"
+                    data-has-versions="false"
+                >
+
+                    <img
+                        class="game-icon"
+                        src="game1-icon.png"
+                        alt="icon"
+                    >
+
+                    <div class="game-title">
+                        <span class="recommendation-label" hidden>Рекомендуем!</span>
+                        <span class="game-name">Just A Corridor</span>
+                        <span class="game-date">
+                            (28.07.2024) • 6+ • Прямое скачивание • 16 MB
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="desc-container">
+
+                    <p class="game-desc">
+                        Просто коридор...
+                    </p>
+
+                    <button
+                        class="more-btn"
+                        onclick="toggleDesc(this)"
+                    >
+                        [...]
+                    </button>
+
+                </div>
+
+
+                <div class="versions-container">
+
+                    <div class="latest-version">
+
+                        <span class="latest-label">
+                            Версия:
+                        </span>
+
+                        <span>
+                            v1.0
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="screenshots-holder"
+                    data-has-screen="true"
+                >
+
+                    <div class="screen-title">
+                        Скриншоты:
+                    </div>
+
+                    <div class="slider-wrapper">
+
+                        <button class="slider-btn prev-btn">
+                            &lt;
+                        </button>
+
+                        <div class="screenshots-grid">
+
+                            <img
+                                src="justacorridorscreenshot1.png"
+                                alt="Screen 1"
+                            >
+
+                        </div>
+
+                        <button class="slider-btn next-btn">
+                            &gt;
+                        </button>
+
+                    </div>
+
+                    <div class="slider-counter">
+                        Кадр:
+                        <span class="current-idx">1</span>/
+                        <span class="total-idx">1</span>
+                    </div>
+
+                </div>
+
+                <a
+                    href="just-a-corridor-v1.0.zip"
+                    class="download-btn"
+                >
+                    Скачать .ZIP
+                </a>
+
+            </div>
+
+
+            <!-- =====================================================
+                 ИГРА 2
+                 ===================================================== -->
+
+            <div class="game-card" data-recommended="false">
+
+                <div
+                    class="game-header"
+                    data-has-icon="false"
+                    data-has-versions="false"
+                >
+
+                    <img
+                        class="game-icon"
+                        src="game2-icon.png"
+                        alt="icon"
+                    >
+
+                    <div class="game-title">
+                        <span class="recommendation-label" hidden>Рекомендуем!</span>
+                        <span class="game-name">Король Гномстопии 2</span>
+                        <span class="game-date">
+                            (15.08.2024) • 6+ •  Прямое скачивание • 13 MB
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="desc-container">
+
+                    <p class="game-desc">
+                        Korol Gnomstopii 2 - это увлекательный и сложный
+                        платформер, в котором вы играете за гнома и должны
+                        проходить уровни. Проходить уровни будет непросто,
+                        ведь коварные рыцари расставили ловушки в виде шипов
+                        или лазеров, а их босс не так прост, как кажется на
+                        первый взгляд. В игре есть рейтинговая система и если
+                        вы хотите получить самый высокий ранг, то вам придется
+                        постараться не получить урон ни разу за игру.
+                    </p>
+
+                    <button
+                        class="more-btn"
+                        onclick="toggleDesc(this)"
+                    >
+                        [...]
+                    </button>
+
+                </div>
+
+
+                <div class="versions-container">
+
+                    <div class="latest-version">
+
+                        <span class="latest-label">
+                            Версия:
+                        </span>
+
+                        <span>
+                            v1.0
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="screenshots-holder"
+                    data-has-screen="true"
+                >
+
+                    <div class="screen-title">
+                        Скриншоты:
+                    </div>
+
+                    <div class="slider-wrapper">
+
+                        <button class="slider-btn prev-btn">
+                            &lt;
+                        </button>
+
+                        <div class="screenshots-grid">
+
+                            <img
+                                src="korolgnomstopii21.png"
+                                alt="Screen 1"
+                            >
+
+                            <img
+                                src="korolgnomstopii22.png"
+                                alt="Screen 2"
+                            >
+
+                            <img
+                                src="korolgnomstopii23.png"
+                                alt="Screen 3"
+                            >
+
+                        </div>
+
+                        <button class="slider-btn next-btn">
+                            &gt;
+                        </button>
+
+                    </div>
+
+                    <div class="slider-counter">
+                        Кадр:
+                        <span class="current-idx">1</span>/
+                        <span class="total-idx">3</span>
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="korol-gnomstopii-2-v1.0.zip"
+                    class="download-btn"
+                >
+                    Скачать .ZIP
+                </a>
+
+            </div>
+
+
+            <!-- =====================================================
+                 ИГРА 3
+                 ===================================================== -->
+
+            <div class="game-card" data-recommended="true">
+
+                <div
+                    class="game-header"
+                    data-has-icon="false"
+                    data-has-versions="false"
+                >
+
+                    <img
+                        class="game-icon"
+                        src="game3-icon.png"
+                        alt="icon"
+                    >
+
+                    <div class="game-title">
+                        <span class="recommendation-label" hidden>Рекомендуем!</span>
+                        <span class="game-name">Noise Avoider</span>
+                        <span class="game-date">
+                            (19.08.2026) • 16+ • Dropbox • 343 MB
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="desc-container">
+
+                    <p class="game-desc">
+                        Noise Avoider — это тестовая игра, созданная чисто
+                        ради прикола, просто потому что мне так захотелось.
+                        По сути, это двухмерная версия роблокс-обби 2015-х,
+                        со своим чатом, уровнями и всем остальным. В чате
+                        "люди" шутят чернушные шутки и выдают постироничный юмор.
+                    </p>
+
+                    <button
+                        class="more-btn"
+                        onclick="toggleDesc(this)"
+                    >
+                        [...]
+                    </button>
+
+                </div>
+
+
+                <div class="versions-container">
+
+                    <div class="latest-version">
+
+                        <span class="latest-label">
+                            Версия:
+                        </span>
+
+                        <span>
+                            v1.3
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="screenshots-holder"
+                    data-has-screen="true"
+                >
+
+                    <div class="screen-title">
+                        Скриншоты:
+                    </div>
+
+                    <div class="slider-wrapper">
+
+                        <button class="slider-btn prev-btn">
+                            &lt;
+                        </button>
+
+                        <div class="screenshots-grid">
+
+                            <img
+                                src="Noise Avoider Gameplay (1).jpg"
+                                alt="Screen 1"
+                            >
+
+                            <img
+                                src="Noise Avoider Gameplay (2).jpg"
+                                alt="Screen 2"
+                            >
+
+                            <img
+                                src="Noise Avoider Gameplay (3).png"
+                                alt="Screen 3"
+                            >
+
+                            <img
+                                src="Noise Avoider Gameplay (4).png"
+                                alt="Screen 4"
+                            >
+
+                            <img
+                                src="Noise Avoider Gameplay (5).png"
+                                alt="Screen 5"
+                            >
+
+                        </div>
+
+                        <button class="slider-btn next-btn">
+                            &gt;
+                        </button>
+
+                    </div>
+
+                    <div class="slider-counter">
+                        Кадр:
+                        <span class="current-idx">1</span>/
+                        <span class="total-idx">5</span>
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="https://www.dropbox.com/scl/fi/ij6m6mffn79ptopx1ln1g/noise-avoider-ru-ver..zip?rlkey=zs7hi3qed6ysyupmklrtl0581&st=h4c7xdpj&dl=0"
+                    class="download-btn"
+                >
+                    Скачать .ZIP
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            &copy; 2026 SOLORS. Все права защищены.
+        </p>
+
+    </footer>
+
+</div>
+
+
+
+<button id="terminal-toggle" type="button" aria-label="Открыть командную строку">
+    &gt;_
+</button>
+
+<div id="terminal-overlay" aria-hidden="true">
+    <section id="terminal-window" role="dialog" aria-modal="true" aria-label="Командная строка">
+        <div id="terminal-topbar">
+            <span>SOLORS STORE — TERMINAL</span>
+            <button id="terminal-close" type="button" aria-label="Закрыть">X</button>
+        </div>
+        <div id="terminal-output" aria-live="polite">Solors Store [версия 1.8]</div>
+        <form id="terminal-form">
+            <span id="terminal-prompt">&gt;</span>
+            <input id="terminal-input" type="text" autocomplete="off" spellcheck="false"
+                   placeholder="Введите команду..." aria-label="Команда">
+        </form>
+    </section>
+</div>
+
+
+<div id="screenshot-viewer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр скриншота">
+    <div id="screenshot-viewer-toolbar">
+        <button type="button" id="screenshot-zoom-out" aria-label="Уменьшить">−</button>
+        <button type="button" id="screenshot-zoom-reset">100%</button>
+        <button type="button" id="screenshot-zoom-in" aria-label="Приблизить">+</button>
+    </div>
+    <button type="button" id="screenshot-viewer-close" aria-label="Закрыть">×</button>
+    <img id="screenshot-viewer-image" alt="Увеличенный скриншот" draggable="false">
+    <div id="screenshot-viewer-hint">Колесо мыши — масштаб • Перетаскивание — перемещение • Esc — закрыть</div>
+</div>
+
+<script>
+
+
+    function applyRecommendations() {
+        const gamesList = document.querySelector(".games-list");
+
+        if (!gamesList) {
+            return;
+        }
+
+        const cards = Array.from(
+            gamesList.querySelectorAll(".game-card")
+        );
+
+        cards.forEach((card) => {
+            const isRecommended =
+                card.dataset.recommended === "true";
+
+            const label =
+                card.querySelector(".recommendation-label");
+
+            if (label) {
+                label.hidden = !isRecommended;
+            }
+        });
+
+        cards.sort((a, b) => {
+            const aRecommended =
+                a.dataset.recommended === "true" ? 1 : 0;
+
+            const bRecommended =
+                b.dataset.recommended === "true" ? 1 : 0;
+
+            return bRecommended - aRecommended;
+        });
+
+        cards.forEach((card) => {
+            gamesList.appendChild(card);
+        });
+    }
+
+
+    /* =========================================================
+       НАСТРОЙКИ ТЕМ
+       =========================================================
+
+       Доступные темы:
+
+       default
+       none
+       minecraft
+       deltarune
+       classic
+       miami
+       christmas
+       birthday
+
+       Чтобы поменять тему, измени только:
+
+       const SITE_THEME = "default";
+
+       Например:
+
+       const SITE_THEME = "minecraft";
+
+       КАК ИЗМЕНЯТЬ ТЕМУ:
+       1. Фон:
+          в объекте нужной темы измени:
+          background: "путь/к/фону.png"
+
+          Например для classic:
+          background: "themes/classic/background.png"
+
+       2. Шрифт:
+          в объекте нужной темы измени:
+          font: '"Times New Roman", Times, serif'
+
+          Если используется свой .woff2-шрифт,
+          сначала добавь @font-face в CSS в разделе "ШРИФТЫ ТЕМ",
+          затем укажи его имя в font.
+
+       3. Логотип:
+          в объекте темы измени:
+          logo: "путь/к/логотипу.png"
+
+       4. Цвета, рамки, тени и внешний вид:
+          редактируй CSS-блок body.theme-ИМЯ_ТЕМЫ.
+          Например:
+          body.theme-classic { ... }
+
+       ВАЖНО:
+       Название темы в SITE_THEME должно совпадать
+       с названием объекта в themes и с CSS-классом
+       body.theme-ИМЯ_ТЕМЫ.
+    */
+
+
+    const SITE_THEME = "miami";
+
+    // true — автоматически выбирать тему по дате устройства.
+    // false — всегда использовать SITE_THEME при загрузке страницы.
+    const AUTO_THEME_BY_DATE = true;
+
+    // Универсальные правила: конкретные даты И промежутки дат.
+    // Формат конкретной даты: "ДД.ММ": "название_темы"
+    // Формат промежутка (включительно): "ДД.ММ-ДД.ММ": "название_темы"
+    // Например, "01.06-31.08" означает всё лето.
+    // Если конкретная дата и промежуток пересекаются, конкретная дата важнее.
+    const DATE_THEME_RULES = {
+        "01.06-31.08": "miami",
+        // Но 24 июля — Deltarune:
+        // "24.07": "deltarune",
+        "20.12-31.12": "christmas",
+        "07.09": "birthday",
+    };
+
+
+    /* =========================================================
+       КОНФИГУРАЦИЯ ТЕМ
+       ========================================================= */
+
+    const themes = {
+
+        default: {
+
+            background: "background.jpeg",
+
+            logo: "solorsstore_default.png",
+
+            font:
+                '"Courier New", Courier, monospace'
+
+        },
+
+
+        minecraft: {
+
+            background:
+                "themes/minecraft/background.png",
+
+            logo:
+                "solorsstore_minecraft.png",
+
+            font:
+                '"Minecraft", "Courier New", monospace'
+
+        },
+
+
+        deltarune: {
+
+            background:
+                "themes/deltarune/background.png",
+
+            logo:
+                "solorsstore_deltarune.png",
+
+            font:
+                '"Deltarune", "Courier New", monospace'
+
+        },
+
+
+        classic: {
+
+            background:
+                "themes/classic/background.png",
+
+            logo:
+                "solorsstore_classic.png",
+
+            font:
+                '"Times New Roman", Times, serif'
+
+        },
+
+
+        miami: {
+
+            background: "background_miami.jpg",
+
+            logo: "solorsstore_miami.png",
+
+            font:
+                '"Trebuchet MS", "Arial", sans-serif'
+
+        },
+
+
+        christmas: {
+
+            background: null,
+
+            logo: "solorsstore_christmas.png",
+
+            font:
+                '"Trebuchet MS", "Arial", sans-serif'
+
+        },
+
+
+        birthday: {
+
+            background: null,
+
+            logo: "solorsstore_birthday.png",
+
+            font:
+                '"Trebuchet MS", "Arial", sans-serif'
+
+        },
+
+
+        none: {
+
+            background: null,
+
+            logo: null,
+
+            font:
+                '"Times New Roman", Times, serif'
+
+        }
+
+    };
+
+
+    /* =========================================================
+       ПРИМЕНЕНИЕ И ДИНАМИЧЕСКОЕ ПЕРЕКЛЮЧЕНИЕ ТЕМ
+       ========================================================= */
+
+    const storeLogo = document.getElementById("store-logo");
+    const availableThemeNames = Object.keys(themes);
+
+    function applySiteTheme(themeName) {
+        if (!themes[themeName]) {
+            return false;
+        }
+
+        // Удаляем класс предыдущей темы, чтобы CSS не конфликтовал.
+        document.body.classList.remove(
+            ...Array.from(document.body.classList)
+                .filter(className => className.startsWith("theme-"))
+        );
+
+        const selectedTheme = themes[themeName];
+
+        document.body.classList.add("theme-" + themeName);
+        document.body.dataset.theme = themeName;
+
+        if (themeName === "christmas") {
+            document.body.style.backgroundImage =
+                "linear-gradient(145deg, #061638 0%, #102e5c 48%, #07152f 100%)";
+        } else {
+            document.body.style.backgroundImage = selectedTheme.background
+                ? `url("${selectedTheme.background}")`
+                : "none";
+        }
+
+        document.body.style.fontFamily = selectedTheme.font;
+
+        if (storeLogo && selectedTheme.logo) {
+            storeLogo.src = selectedTheme.logo;
+        }
+
+        return true;
+    }
+
+    // Определяем тему при загрузке. Ручные команды терминала
+    // после этого работают как обычно и не перезаписываются автоматически.
+    function getInitialSiteTheme() {
+        const fallbackTheme = themes[SITE_THEME] ? SITE_THEME : "default";
+
+        if (!AUTO_THEME_BY_DATE) {
+            return fallbackTheme;
+        }
+
+        const now = new Date();
+        const currentDay = String(now.getDate()).padStart(2, "0");
+        const currentMonth = String(now.getMonth() + 1).padStart(2, "0");
+        const currentDate = currentDay + "." + currentMonth;
+
+        // 1. Сначала проверяем точное совпадение даты.
+        // Оно имеет приоритет над любым промежутком.
+        const exactDateTheme = DATE_THEME_RULES[currentDate];
+        if (exactDateTheme && themes[exactDateTheme]) {
+            return exactDateTheme;
+        }
+
+        // Преобразуем ДД.ММ в номер дня года (без учёта високосного года).
+        function dateToDayOfYear(dateText) {
+            const match = /^(\d{2})\.(\d{2})$/.exec(dateText);
+            if (!match) return null;
+
+            const day = Number(match[1]);
+            const month = Number(match[2]);
+            const monthLengths = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+            if (month < 1 || month > 12 || day < 1 || day > monthLengths[month - 1]) {
+                return null;
+            }
+
+            return monthLengths.slice(0, month - 1).reduce((sum, length) => sum + length, 0) + day;
+        }
+
+        const todayNumber = dateToDayOfYear(currentDate);
+
+        // 2. Проверяем промежутки в порядке их объявления.
+        // Начальная и конечная даты включены. Поддерживаются промежутки,
+        // которые переходят через Новый год, например "15.12-10.01".
+        for (const [dateRange, themeName] of Object.entries(DATE_THEME_RULES)) {
+            if (!dateRange.includes("-") || !themes[themeName]) continue;
+
+            const parts = dateRange.split("-");
+            if (parts.length !== 2) continue;
+
+            const startNumber = dateToDayOfYear(parts[0].trim());
+            const endNumber = dateToDayOfYear(parts[1].trim());
+            if (startNumber === null || endNumber === null) continue;
+
+            const isInsideRange = startNumber <= endNumber
+                ? todayNumber >= startNumber && todayNumber <= endNumber
+                : todayNumber >= startNumber || todayNumber <= endNumber;
+
+            if (isInsideRange) {
+                return themeName;
+            }
+        }
+
+        // 3. Если пользовательское правило не подошло, Christmas
+        // автоматически включается весь декабрь.
+        //if (now.getMonth() === 11 && themes.christmas) {
+            //return "christmas";
+        //}
+
+        return fallbackTheme;
+    }
+
+    let activeTheme = getInitialSiteTheme();
+    applySiteTheme(activeTheme);
+
+
+    /* =========================================================
+       ОПИСАНИЕ ИГРЫ
+       ========================================================= */
+
+    function toggleDesc(btn) {
+
+        const desc =
+            btn.previousElementSibling;
+
+
+        if (desc.classList.contains("expanded")) {
+
+            desc.classList.remove("expanded");
+
+            btn.textContent =
+                "[...]";
+
+        } else {
+
+            desc.classList.add("expanded");
+
+            btn.textContent =
+                "[свернуть]";
+
+        }
+
+    }
+
+
+    /* =========================================================
+       ВЫПАДАЮЩИЕ ВЕРСИИ
+       ========================================================= */
+
+    function toggleVersions(header) {
+
+        const card =
+            header.closest(".game-card");
+
+
+        const versions =
+            card.querySelector(
+                ".versions-container"
+            );
+
+
+        if (
+            !versions ||
+            header.dataset.hasVersions !== "true"
+        ) {
+
+            return;
+
+        }
+
+
+        versions.classList.toggle(
+            "expanded"
+        );
+
+
+        const arrow =
+            header.querySelector(
+                ".version-arrow"
+            );
+
+
+        if (arrow) {
+
+            if (
+                versions.classList.contains(
+                    "expanded"
+                )
+            ) {
+
+                arrow.textContent =
+                    "▲";
+
+            } else {
+
+                arrow.textContent =
+                    "▼";
+
+            }
+
+        }
+
+    }
+
+
+    /* =========================================================
+       ПРИМЕНЕНИЕ РЕКОМЕНДАЦИЙ
+       ========================================================= */
+
+    applyRecommendations();
+
+
+    /* =========================================================
+       АВТОМАТИЧЕСКОЕ СКРЫТИЕ [...]
+       ========================================================= */
+
+    document
+        .querySelectorAll(".game-card")
+        .forEach(card => {
+
+            const desc =
+                card.querySelector(
+                    ".game-desc"
+                );
+
+
+            const btn =
+                card.querySelector(
+                    ".more-btn"
+                );
+
+
+            if (!desc || !btn) {
+
+                return;
+
+            }
+
+
+            if (
+                desc.scrollHeight <=
+                desc.clientHeight
+            ) {
+
+                btn.style.display =
+                    "none";
+
+            }
+
+        });
+
+
+    /* =========================================================
+       СЛАЙДЕРЫ
+       ========================================================= */
+
+    document.querySelectorAll(".screenshots-grid").forEach(grid => {
+        if (grid.querySelector("img")) grid.classList.add("has-images");
+    });
+
+    document
+        .querySelectorAll(".screenshots-holder")
+        .forEach(holder => {
+
+
+            if (
+                holder.getAttribute(
+                    "data-has-screen"
+                ) === "false"
+            ) {
+
+                return;
+
+            }
+
+
+            const images =
+                holder.querySelectorAll(
+                    ".screenshots-grid img"
+                );
+
+
+            /*
+               Если изображений больше двух,
+               включаем режим слайдера.
+            */
+
+            if (images.length > 1) {
+
+                holder.classList.add(
+                    "slider-active"
+                );
+
+
+                let currentIdx = 0;
+
+
+                images[currentIdx]
+                    .classList.add("active");
+
+
+                const currentLabel =
+                    holder.querySelector(
+                        ".current-idx"
+                    );
+
+
+                const totalLabel =
+                    holder.querySelector(
+                        ".total-idx"
+                    );
+
+
+                const prevBtn =
+                    holder.querySelector(
+                        ".prev-btn"
+                    );
+
+
+                const nextBtn =
+                    holder.querySelector(
+                        ".next-btn"
+                    );
+
+
+                if (totalLabel) totalLabel.textContent = images.length;
+
+
+                function changeSlide(direction) {
+
+
+                    images[currentIdx]
+                        .classList.remove(
+                            "active"
+                        );
+
+
+                    if (direction === "next") {
+
+                        currentIdx =
+                            (
+                                currentIdx + 1
+                            ) %
+                            images.length;
+
+                    }
+
+
+                    else if (
+                        direction === "prev"
+                    ) {
+
+                        currentIdx =
+                            (
+                                currentIdx -
+                                1 +
+                                images.length
+                            ) %
+                            images.length;
+
+                    }
+
+
+                    images[currentIdx]
+                        .classList.add(
+                            "active"
+                        );
+
+
+                    if (currentLabel) currentLabel.textContent = currentIdx + 1;
+
+                }
+
+
+                nextBtn.addEventListener(
+                    "click",
+                    () =>
+                        changeSlide("next")
+                );
+
+
+                prevBtn.addEventListener(
+                    "click",
+                    () =>
+                        changeSlide("prev")
+                );
+
+            }
+
+        });
+
+
+
+
+    /* =========================================================
+       ПРОСМОТР СКРИНШОТОВ: МАСШТАБ И ПЕРЕМЕЩЕНИЕ
+       ========================================================= */
+    (() => {
+        const viewer = document.getElementById("screenshot-viewer");
+        const viewerImage = document.getElementById("screenshot-viewer-image");
+        const closeButton = document.getElementById("screenshot-viewer-close");
+        const zoomInButton = document.getElementById("screenshot-zoom-in");
+        const zoomOutButton = document.getElementById("screenshot-zoom-out");
+        const zoomResetButton = document.getElementById("screenshot-zoom-reset");
+
+        if (!viewer || !viewerImage) return;
+
+        let scale = 1;
+        let offsetX = 0;
+        let offsetY = 0;
+        let dragging = false;
+        let pointerX = 0;
+        let pointerY = 0;
+        let lastPointerX = 0;
+        let lastPointerY = 0;
+
+        function updateViewerTransform() {
+            viewerImage.style.transform =
+                `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+            zoomResetButton.textContent = `${Math.round(scale * 100)}%`;
+        }
+
+        function setZoom(nextScale) {
+            scale = Math.min(6, Math.max(.25, nextScale));
+            updateViewerTransform();
+        }
+
+        function resetViewer() {
+            scale = 1;
+            offsetX = 0;
+            offsetY = 0;
+            updateViewerTransform();
+        }
+
+        function openViewer(image) {
+            viewerImage.src = image.currentSrc || image.src;
+            viewerImage.alt = image.alt || "Увеличенный скриншот";
+            resetViewer();
+            viewer.classList.add("open");
+            viewer.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+            closeButton.focus();
+        }
+
+        function closeViewer() {
+            viewer.classList.remove("open");
+            viewer.setAttribute("aria-hidden", "true");
+            viewerImage.removeAttribute("src");
+            viewerImage.classList.remove("dragging");
+            document.body.style.overflow = "";
+        }
+
+        document.querySelectorAll(".screenshots-grid img").forEach(image => {
+            image.addEventListener("click", () => openViewer(image));
+        });
+
+        closeButton.addEventListener("click", closeViewer);
+        zoomInButton.addEventListener("click", () => setZoom(scale * 1.25));
+        zoomOutButton.addEventListener("click", () => setZoom(scale / 1.25));
+        zoomResetButton.addEventListener("click", resetViewer);
+
+        viewer.addEventListener("click", event => {
+            if (event.target === viewer) closeViewer();
+        });
+
+        viewer.addEventListener("wheel", event => {
+            if (!viewer.classList.contains("open")) return;
+            event.preventDefault();
+            setZoom(scale * (event.deltaY < 0 ? 1.12 : 1 / 1.12));
+        }, { passive: false });
+
+        viewerImage.addEventListener("pointerdown", event => {
+            if (event.pointerType === "mouse" && event.button !== 0) return;
+            dragging = true;
+            pointerX = event.clientX;
+            pointerY = event.clientY;
+            lastPointerX = offsetX;
+            lastPointerY = offsetY;
+            viewerImage.classList.add("dragging");
+            viewerImage.setPointerCapture(event.pointerId);
+        });
+
+        viewerImage.addEventListener("pointermove", event => {
+            if (!dragging) return;
+            offsetX = lastPointerX + event.clientX - pointerX;
+            offsetY = lastPointerY + event.clientY - pointerY;
+            updateViewerTransform();
+        });
+
+        function stopDragging() {
+            dragging = false;
+            viewerImage.classList.remove("dragging");
+        }
+        viewerImage.addEventListener("pointerup", stopDragging);
+        viewerImage.addEventListener("pointercancel", stopDragging);
+        viewerImage.addEventListener("lostpointercapture", stopDragging);
+
+        document.addEventListener("keydown", event => {
+            if (!viewer.classList.contains("open")) return;
+            if (event.key === "Escape") closeViewer();
+            if (event.key === "+" || event.key === "=") setZoom(scale * 1.25);
+            if (event.key === "-") setZoom(scale / 1.25);
+            if (event.key === "0") resetViewer();
+        });
+    })();
+
+    /* =========================================================
+       КОМАНДНАЯ СТРОКА
+       ========================================================= */
+
+    /* Снег для темы Christmas */
+    const snowLayer = document.createElement("div");
+    snowLayer.id = "christmas-snow";
+    snowLayer.setAttribute("aria-hidden", "true");
+    document.body.appendChild(snowLayer);
+
+    let particlesEnabled = activeTheme === "christmas";
+    snowLayer.style.display = particlesEnabled ? "block" : "none";
+
+    for (let i = 0; i < 75; i++) {
+        const flake = document.createElement("span");
+        flake.className = "christmas-snowflake";
+        flake.textContent = i % 5 === 0 ? "❄" : "•";
+        flake.style.setProperty("--snow-left", (Math.random() * 100) + "%");
+        flake.style.setProperty("--snow-size", (Math.random() * 9 + 5) + "px");
+        flake.style.setProperty("--snow-opacity", (Math.random() * 0.55 + 0.3).toFixed(2));
+        flake.style.setProperty("--snow-duration", (Math.random() * 12 + 9) + "s");
+        flake.style.setProperty("--snow-delay", (-Math.random() * 20) + "s");
+        flake.style.setProperty("--snow-drift", (Math.random() * 100 - 50) + "px");
+        snowLayer.appendChild(flake);
+    }
+
+    const terminalToggle = document.getElementById("terminal-toggle");
+    const terminalOverlay = document.getElementById("terminal-overlay");
+    const terminalClose = document.getElementById("terminal-close");
+    const terminalForm = document.getElementById("terminal-form");
+    const terminalInput = document.getElementById("terminal-input");
+    const terminalOutput = document.getElementById("terminal-output");
+
+    function writeTerminal(text) {
+        if (!terminalOutput) return;
+        terminalOutput.textContent += "\n" + text;
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    }
+
+    function openTerminal() {
+        if (!terminalOverlay || !terminalInput) return;
+        terminalOverlay.classList.add("open");
+        terminalOverlay.setAttribute("aria-hidden", "false");
+        terminalInput.focus();
+    }
+
+    function closeTerminal() {
+        if (!terminalOverlay) return;
+        terminalOverlay.classList.remove("open");
+        terminalOverlay.setAttribute("aria-hidden", "true");
+        if (terminalToggle) terminalToggle.focus();
+    }
+
+    if (terminalToggle) terminalToggle.addEventListener("click", openTerminal);
+    if (terminalClose) terminalClose.addEventListener("click", closeTerminal);
+
+    if (terminalOverlay) terminalOverlay.addEventListener("click", event => {
+        if (event.target === terminalOverlay) closeTerminal();
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && terminalOverlay && terminalOverlay.classList.contains("open")) {
+            closeTerminal();
+        }
+    });
+
+    const terminalHistory = [];
+    const konamiSequence = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+    let konamiPosition = 0;
+
+    // Секретная комбинация Konami работает даже когда терминал закрыт.
+    document.addEventListener("keydown", event => {
+        const expected = konamiSequence[konamiPosition];
+        const pressed = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+        if (pressed === expected) {
+            konamiPosition++;
+            if (konamiPosition === konamiSequence.length) {
+                konamiPosition = 0;
+                openTerminal();
+                writeTerminal("★ KONAMI ACTIVATED!");
+            }
+        } else {
+            konamiPosition = pressed === konamiSequence[0] ? 1 : 0;
+        }
+    });
+
+    function getGameCards() {
+        return Array.from(document.querySelectorAll(".games-list .game-card"));
+    }
+
+    function runTerminalCommand(rawCommand) {
+        const command = rawCommand.trim();
+        if (!command) return;
+
+        writeTerminal("> " + command);
+        terminalHistory.push(command);
+        const lowerCommand = command.toLowerCase();
+        const cards = getGameCards();
+
+        if (lowerCommand === "help") {
+            writeTerminal(
+                "Команды Solors Store:\n" +
+                "help | clear | about | theme | themes | settheme: {ТЕМА}\n" +
+                "search: {ИГРА} | games | games recommended\n" +
+                "particles true/false | diagnostics | network\n" +
+                "storage | config | debug | benchmark"
+            );
+            return;
+        }
+        if (lowerCommand === "clear") {
+            terminalOutput.textContent = "История команд очищена.";
+            return;
+        }
+        if (lowerCommand === "about") {
+            writeTerminal("Solors Store — каталог игр от Solors.");
+            return;
+        }
+        if (lowerCommand === "theme") {
+            writeTerminal("Текущая тема: " + activeTheme);
+            return;
+        }
+        if (lowerCommand === "themes") {
+            writeTerminal("Доступные темы: " + availableThemeNames.join(", "));
+            return;
+        }
+        if (lowerCommand.startsWith("settheme:")) {
+            const requestedTheme = command.slice(command.indexOf(":") + 1).trim().toLowerCase();
+            if (!requestedTheme) {
+                writeTerminal("Ошибка: укажите тему.");
+                return;
+            }
+            if (!themes[requestedTheme]) {
+                writeTerminal('Ошибка: тема "' + requestedTheme + '" не найдена.\nДоступные темы: ' + availableThemeNames.join(", "));
+                return;
+            }
+            applySiteTheme(requestedTheme);
+            activeTheme = requestedTheme;
+            if (requestedTheme === "christmas") particlesEnabled = true;
+            snowLayer.style.display = particlesEnabled ? "block" : "none";
+            writeTerminal("Тема изменена на: " + activeTheme);
+            return;
+        }
+        if (lowerCommand.startsWith("search:")) {
+            const query = command.slice(command.indexOf(":") + 1).trim().toLowerCase();
+            if (!query) { writeTerminal("Использование: search: {название игры}"); return; }
+            const matches = cards.filter(card => (card.querySelector(".game-name")?.textContent || "").toLowerCase().includes(query));
+            if (!matches.length) { writeTerminal('Игра "' + command.slice(command.indexOf(":") + 1).trim() + '" не найдена.'); return; }
+            matches.forEach(card => { card.scrollIntoView({ behavior: "smooth", block: "center" }); card.style.outline = "2px solid var(--theme-accent)"; setTimeout(() => card.style.outline = "", 2500); });
+            writeTerminal("Найдено игр: " + matches.length + "\n" + matches.map(card => "• " + card.querySelector(".game-name").textContent.trim()).join("\n"));
+            return;
+        }
+        if (lowerCommand === "games" || lowerCommand === "games count") {
+            writeTerminal("Всего игр в каталоге: " + cards.length + "\n" + cards.map((card, i) => (i + 1) + ". " + (card.querySelector(".game-name")?.textContent.trim() || "Без названия")).join("\n"));
+            return;
+        }
+        if (lowerCommand === "games recommended") {
+            const recommended = cards.filter(card => card.dataset.recommended === "true");
+            writeTerminal("Рекомендуемых игр: " + recommended.length + " из " + cards.length + "\n" + (recommended.length ? recommended.map((card, i) => (i + 1) + ". " + card.querySelector(".game-name")?.textContent.trim()).join("\n") : "Пока нет рекомендуемых игр."));
+            return;
+        }
+        if (lowerCommand === "particles true" || lowerCommand === "particles false") {
+            particlesEnabled = lowerCommand.endsWith("true");
+            snowLayer.style.display = particlesEnabled ? "block" : "none";
+            writeTerminal("Частицы: " + (particlesEnabled ? "ВКЛ" : "ВЫКЛ"));
+            return;
+        }
+        if (lowerCommand === "secret") {
+            writeTerminal("Секрет.");
+            return;
+        }
+        if (lowerCommand === "konami") {
+            writeTerminal("↑ ↑ ↓ ↓ ← → ← → B A");
+            return;
+        }
+        if (lowerCommand === "sudo") {
+            writeTerminal("Проверка прав: ОТМЕНЕНО\nДоступ администратора: ОТКАЗАНО");
+            return;
+        }
+        if (lowerCommand === "hello world") {
+            writeTerminal("Hello!");
+            return;
+        }
+        if (lowerCommand === "whoami") {
+            writeTerminal("Пользователь: guest");
+            return;
+        }
+        if (lowerCommand === "diagnostics") {
+            const missingNames = cards.filter(card => !card.querySelector(".game-name")?.textContent.trim()).length;
+            const missingDescriptions = cards.filter(card => !card.querySelector(".game-desc")).length;
+            writeTerminal("Диагностика Solors Store:\nКарточек игр: " + cards.length + "\nКарточек без названия: " + missingNames + "\nКарточек без описания: " + missingDescriptions + "\nТема: " + activeTheme + "\nЧастицы: " + (particlesEnabled ? "вкл" : "выкл"));
+            return;
+        }
+        if (lowerCommand === "network") {
+            writeTerminal("Состояние браузера: " + (navigator.onLine ? "ONLINE" : "OFFLINE") + "\nТип соединения и скорость браузер не предоставляет надёжно для всех устройств.\nПроверка реального сервера не выполнялась.");
+            return;
+        }
+        if (lowerCommand === "storage") {
+            try {
+                const bytes = new Blob([JSON.stringify(localStorage)]).size;
+                writeTerminal("Локальное хранилище: доступно\nОценка занятого объёма localStorage: " + bytes + " байт");
+            } catch (error) {
+                writeTerminal("Локальное хранилище недоступно или заблокировано браузером.");
+            }
+            return;
+        }
+        if (lowerCommand === "config") {
+            writeTerminal("Конфигурация сайта:\nSITE_THEME: " + SITE_THEME + "\nAUTO_THEME_BY_DATE: " + AUTO_THEME_BY_DATE + "\nАктивная тема: " + activeTheme + "\nАвтоматические частицы: " + (particlesEnabled ? "вкл" : "выкл"));
+            return;
+        }
+        if (lowerCommand === "debug") {
+            writeTerminal("DEBUG INFO:\nURL: " + location.href + "\nБраузер: " + navigator.userAgent + "\nViewport: " + window.innerWidth + "×" + window.innerHeight + "\nКарточки игр: " + cards.length + "\nЭлементы DOM: " + document.getElementsByTagName("*").length + "\nОшибки JS: эта команда не перехватывает ошибки консоли.");
+            return;
+        }
+        if (lowerCommand === "benchmark") {
+            const started = performance.now();
+            let checksum = 0;
+            for (let i = 0; i < 500000; i++) checksum += i;
+            const elapsed = performance.now() - started;
+            writeTerminal("JavaScript test is over.\n500 000 iterations for " + elapsed.toFixed(2) + " ms.\nКонтрольная сумма: " + checksum);
+            return;
+        }
+
+        writeTerminal('Неизвестная команда: "' + command + '".');
+    }
+
+    if (terminalForm && terminalInput) terminalForm.addEventListener("submit", event => {
+        event.preventDefault();
+        runTerminalCommand(terminalInput.value);
+        terminalInput.value = "";
+        terminalInput.focus();
+    });
+
+</script>
+
+
+</body>
+</html>
