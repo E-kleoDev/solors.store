@@ -3367,8 +3367,8 @@
         if (lowerCommand === "help") {
             writeTerminal(
                 "Команды Solors Store:\n" +
-                "help | clear | about | theme | themes | settheme {ТЕМА}\n" +
-                "search {ИГРА} | games | games recommended\n" +
+                "help | clear | about | theme | themes | settheme: {ТЕМА}\n" +
+                "search: {ИГРА} | games | games recommended\n" +
                 "particles true/false | diagnostics | network\n" +
                 "storage | config | debug | benchmark"
             );
@@ -3390,7 +3390,7 @@
             writeTerminal("Доступные темы: " + availableThemeNames.join(", "));
             return;
         }
-        if (lowerCommand.startsWith("settheme")) {
+        if (lowerCommand.startsWith("settheme:")) {
             const requestedTheme = command.slice(command.indexOf(":") + 1).trim().toLowerCase();
             if (!requestedTheme) {
                 writeTerminal("Ошибка: укажите тему.");
@@ -3408,7 +3408,7 @@
             writeTerminal("Тема изменена на: " + activeTheme);
             return;
         }
-        if (lowerCommand.startsWith("search")) {
+        if (lowerCommand.startsWith("search:")) {
             const query = command.slice(command.indexOf(":") + 1).trim().toLowerCase();
             if (!query) { writeTerminal("Использование: search: {название игры}"); return; }
             const matches = cards.filter(card => (card.querySelector(".game-name")?.textContent || "").toLowerCase().includes(query));
