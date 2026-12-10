@@ -2223,7 +2223,7 @@
                  ===================================================== -->
 
             <div class="game-card" data-recommended="false" data-has-trailer="false">
-                <span class="game-search-tags" hidden>коридор, пустой коридор, corridor, hallway, passage, walking simulator</span>
+                <span class="game-search-tags" hidden>коридор, пустой коридор, corridor, hallway, passage, walking simulator, просто коридор, джаст, жопа</span>
 
                 <div
                     class="game-header"
@@ -2339,7 +2339,7 @@
                  ===================================================== -->
 
             <div class="game-card" data-recommended="false" data-has-trailer="false">
-                <span class="game-search-tags" hidden>гном, гномы, король, рыцарь, рыцари, платформер, платформенная игра, уровни, шипы, лазеры, ловушки, босс, боссфайт, рейтинг, ранг, без урона, platformer, gnome, dwarf, king, knight, spikes, lasers, traps, boss, rank</span>
+                <span class="game-search-tags" hidden>гном, гномы, король, рыцарь, рыцари, платформер, платформенная игра, уровни, шипы, лазеры, ловушки, босс, боссфайт, рейтинг, ранг, без урона, platformer, gnome, dwarf, king, knight, spikes, lasers, traps, boss, rank, прыгать, бегать, круто</span>
 
                 <div
                     class="game-header"
@@ -2473,6 +2473,7 @@
                  ===================================================== -->
 
             <div class="game-card" data-recommended="true" data-has-trailer="false">
+                <span class="game-search-tags" hidden>шум, избегать, платформер, бегать, прыгать, хардкор, хард, сложность, чат, обби, паркур, avoid, platformer, jump, hard, hard core, bosses, боссы, секреты, пасхалки, 2d, secrets</span>
 
                 <div
                     class="game-header"
@@ -3658,7 +3659,7 @@
             reason = "Совпадение по названию";
         } else if (tagMatch) {
             score = Math.max(score, tagScore * .82 + titleScore * .10 + descriptionScore * .08);
-            reason = "Совпадение по скрытым тегам";
+            reason = "Совпадение по тегам";
         } else if (descriptionMatch) {
             score = descriptionScore * .62;
             reason = "Подходит по описанию";
@@ -3681,7 +3682,7 @@
             .sort((a, b) => b.score - a.score);
 
         if (!ranked.length) {
-            status.textContent = "Пока ничего не найдено. Попробуйте другое описание или вариант написания.";
+            status.textContent = "Ничего не найдено.";
             return;
         }
         status.textContent = `Подходящих игр: ${ranked.length}. Выберите результат:`;
@@ -3793,7 +3794,7 @@
             particlesEnabled = lowerCommand.endsWith("true") && activeTheme === "christmas";
             syncChristmasSnow();
             writeTerminal("Частицы: " + (particlesEnabled ? "ВКЛ" : "ВЫКЛ") +
-                (activeTheme !== "christmas" && lowerCommand.endsWith("true") ? " (доступны только в теме Christmas)" : ""));
+                (activeTheme !== "christmas" && lowerCommand.endsWith("true") ? " (только в теме Christmas)" : ""));
             return;
         }
         if (lowerCommand === "secret") {
